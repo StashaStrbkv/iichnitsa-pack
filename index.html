@@ -3,265 +3,295 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ИИЧНИЦА · Интерактивный ИИ-пак (10 выпусков)</title>
-  <meta name="description" content="Интерактивная база промптов, ИИ-агентов, кино-света и открытая смета блога от клуба ИИчница. Поиск, конструктор связок, личные заметки и копирование в 1 клик." />
+  <title>ЖУРНАЛ ПРАКТИКА · ИИЧНИЦА // 10 ВЫПУСКОВ</title>
+  <meta name="description" content="Интерактивная база промптов, ИИ-агентов, кино-света и открытая смета блога от клуба ИИчница. Поиск, конструктор ТЗ, связки и копирование в 1 клик." />
   <style>
     :root {
-      --bg: #F4EFE6;
-      --bg-card: #FAF7F2;
-      --bg-soft: #EAE2D4;
-      --ink: #171412;
-      --ink-soft: #4F4840;
-      --espresso: #1A1512;
-      --gold: #A98242;
-      --gold-light: #D5B885;
-      --gold-bg: rgba(169, 130, 66, 0.11);
-      --border: rgba(23, 20, 18, 0.13);
-      --border-strong: rgba(23, 20, 18, 0.24);
-      --ok: #2D6A4F;
-      --radius: 14px;
+      --paper: #ECE9E2;
+      --card: #F6F4EE;
+      --ink: #111111;
+      --red: #D9381E;
+      --red-dark: #F05438;
+      --muted: rgba(17, 17, 17, 0.62);
+      --hairline: rgba(17, 17, 17, 0.18);
     }
 
     * { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--bg);
+      background: var(--paper);
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+      font-family: "Helvetica Neue", Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
-      line-height: 1.55;
+      line-height: 1.48;
     }
-    body { padding-bottom: 110px; }
-    button, input, textarea, select { font-family: inherit; }
+    body { padding-bottom: 112px; }
+    button, input, textarea { font-family: inherit; }
 
-    .serif { font-family: Georgia, "Times New Roman", serif; }
+    .display {
+      font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      line-height: 0.92;
+    }
     .mono {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      letter-spacing: 0.08em;
+      font-family: "SF Mono", Menlo, Monaco, Consolas, monospace;
+      letter-spacing: 0.11em;
       text-transform: uppercase;
     }
 
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    .dot-accent {
+      display: inline-block;
+      width: 9px; height: 9px;
+      background: var(--red);
+      margin-right: 9px;
+      vertical-align: 0px;
+    }
+    .dark-block .dot-accent { background: var(--red-dark); }
 
     /* TOPBAR */
     .topbar {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(244, 239, 230, 0.94);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      background: var(--paper);
+      border-bottom: 2px solid var(--ink);
     }
     .topbar-inner {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; padding: 13px 0;
+      gap: 14px; padding: 12px 0;
     }
     .brand {
-      display: inline-flex; align-items: baseline; gap: 10px;
+      display: inline-flex; align-items: center; gap: 12px;
       text-decoration: none; color: var(--ink);
     }
-    .brand-title { font-size: 20px; font-weight: 700; letter-spacing: 0.04em; }
-    .brand-pill {
-      font-size: 10px; padding: 3px 8px; border-radius: 99px;
-      background: var(--espresso); color: var(--gold-light);
+    .brand-mark {
+      background: var(--ink); color: var(--paper);
+      padding: 5px 10px; font-size: 13px; font-weight: 800;
     }
+    .brand-sub { font-size: 11px; color: var(--muted); font-weight: 700; }
     .top-actions { display: flex; align-items: center; gap: 8px; }
+
+    /* BUTTONS — SHARP SWISS POSTER */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 600;
-      cursor: pointer; border: 1px solid var(--border-strong);
-      background: var(--bg-card); color: var(--ink); text-decoration: none;
-      transition: all 0.16s ease;
+      padding: 9px 14px; border-radius: 0;
+      font-family: "SF Mono", Menlo, Monaco, monospace;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;
+      cursor: pointer; border: 2px solid var(--ink);
+      background: var(--card); color: var(--ink); text-decoration: none;
+      box-shadow: 3px 3px 0px var(--ink);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.1s ease;
     }
-    .btn:hover { border-color: var(--ink); transform: translateY(-1px); }
-    .btn-dark {
-      background: var(--espresso); color: var(--bg); border-color: var(--espresso);
-    }
-    .btn-dark:hover { background: #2A221D; }
-    .btn-gold {
-      background: var(--gold); color: #FFFDF9; border-color: var(--gold);
-    }
-    .btn-gold:hover { background: #936F34; }
-    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+    .btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0px var(--ink); }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0px var(--ink); }
+    .btn-dark { background: var(--ink); color: var(--paper); }
+    .btn-red { background: var(--red); color: var(--paper); border-color: var(--ink); }
+    .btn-sm { padding: 7px 11px; font-size: 11px; }
 
     /* HERO */
     .hero {
-      padding: 42px 0 28px;
-      border-bottom: 1px solid var(--border);
+      padding: 36px 0 28px;
+      border-bottom: 2px solid var(--ink);
     }
-    .hero-kicker {
-      font-size: 11px; color: var(--gold); margin-bottom: 10px; font-weight: 700;
+    .hero-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 18px;
+      font-size: 12px; font-weight: 700; color: var(--red);
     }
+    .barcode { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
     .hero h1 {
-      margin: 0 0 12px; font-size: clamp(30px, 5vw, 48px);
-      line-height: 1.08; font-weight: 400; color: var(--ink);
+      margin: 0 0 16px;
+      font-size: clamp(34px, 6.2vw, 68px);
+      color: var(--ink);
     }
-    .hero h1 em { color: var(--gold); font-style: italic; }
-    .hero-sub {
-      max-width: 680px; margin: 0 0 22px; color: var(--ink-soft); font-size: 16px;
+    .hero h1 .accent-red { color: var(--red); }
+    .hero-lead {
+      max-width: 720px; margin: 0 0 20px;
+      font-size: 17px; font-weight: 500; color: var(--ink); opacity: 0.85;
+      border-left: 5px solid var(--red); padding-left: 16px;
     }
+
     .deep-banner {
-      display: none; align-items: center; justify-content: space-between; gap: 12px;
-      flex-wrap: wrap; padding: 14px 18px; margin-bottom: 18px;
-      border-radius: var(--radius); background: var(--espresso); color: var(--bg);
-      border: 1px solid var(--gold);
+      display: none; align-items: center; justify-content: space-between; gap: 14px;
+      flex-wrap: wrap; padding: 14px 18px; margin-top: 16px;
+      background: var(--ink); color: var(--paper);
+      border: 2px solid var(--ink); box-shadow: 6px 6px 0px var(--red);
     }
     .deep-banner.show { display: flex; }
-    .deep-banner strong { color: var(--gold-light); }
+    .deep-banner strong { color: var(--red-dark); }
 
     /* CONTROLS */
     .controls {
-      padding: 20px 0 12px;
+      padding: 22px 0 12px;
       display: flex; flex-direction: column; gap: 14px;
     }
-    .search-row {
-      display: flex; gap: 10px; flex-wrap: wrap;
-    }
+    .search-row { display: flex; gap: 10px; flex-wrap: wrap; }
     .search-input {
-      flex: 1; min-width: 240px; padding: 12px 16px; border-radius: 11px;
-      border: 1px solid var(--border-strong); background: var(--bg-card);
-      font-size: 15px; color: var(--ink); outline: none;
+      flex: 1; min-width: 240px; padding: 12px 15px; border-radius: 0;
+      border: 2px solid var(--ink); background: var(--card);
+      font-size: 15px; font-weight: 600; color: var(--ink); outline: none;
+      box-shadow: 4px 4px 0px var(--ink);
     }
-    .search-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-bg); }
+    .search-input:focus { border-color: var(--red); box-shadow: 4px 4px 0px var(--red); }
 
-    .chips {
-      display: flex; gap: 7px; flex-wrap: wrap;
-    }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
     .chip {
-      padding: 7px 12px; border-radius: 99px; font-size: 12px; font-weight: 600;
-      border: 1px solid var(--border); background: var(--bg-card); color: var(--ink-soft);
-      cursor: pointer; transition: all 0.15s ease;
+      padding: 7px 12px; border-radius: 0;
+      font-family: "SF Mono", Menlo, monospace;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      border: 2px solid var(--ink); background: var(--card); color: var(--ink);
+      cursor: pointer; transition: all 0.1s ease;
     }
-    .chip:hover { border-color: var(--gold); color: var(--ink); }
+    .chip:hover { background: var(--ink); color: var(--paper); }
     .chip.active {
-      background: var(--espresso); color: var(--gold-light); border-color: var(--espresso);
+      background: var(--red); color: var(--paper); border-color: var(--ink);
+      box-shadow: 3px 3px 0px var(--ink);
     }
 
-    /* GRID & CARDS */
+    /* CARDS GRID */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 16px;
-      padding: 14px 0 30px;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 20px;
+      padding: 16px 0 34px;
     }
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      background: var(--card);
+      border: 2px solid var(--ink);
+      box-shadow: 7px 7px 0px var(--ink);
       padding: 20px;
       display: flex; flex-direction: column; gap: 12px;
-      transition: border-color 0.16s ease, box-shadow 0.16s ease;
-    }
-    .card:hover {
-      border-color: var(--gold);
-      box-shadow: 0 8px 24px rgba(23, 20, 18, 0.06);
     }
     .card-top {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--hairline);
     }
-    .card-issue { font-size: 11px; color: var(--gold); font-weight: 700; }
+    .card-tag {
+      display: inline-block; background: var(--red); color: var(--paper);
+      padding: 4px 8px; font-size: 11px; font-weight: 700;
+    }
     .card-tool {
-      font-size: 11px; padding: 3px 8px; border-radius: 6px;
-      background: var(--bg-soft); color: var(--ink-soft); font-weight: 600;
+      font-size: 11px; font-weight: 700; color: var(--muted);
     }
     .card h3 {
-      margin: 0; font-size: 19px; line-height: 1.25; font-weight: 600;
+      margin: 0; font-size: 21px; font-weight: 800; line-height: 1.15; letter-spacing: -0.025em;
     }
-    .card-desc { margin: 0; font-size: 13.5px; color: var(--ink-soft); }
+    .card-desc { margin: 0; font-size: 14px; font-weight: 500; color: var(--muted); }
     .prompt-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--gold);
-      border-radius: 9px;
-      padding: 12px 14px;
-      font-size: 13.5px;
-      color: var(--ink);
-      white-space: pre-wrap;
-      line-height: 1.5;
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      border-left: 5px solid var(--red);
+      padding: 13px 14px;
+      font-size: 14px; font-weight: 600; color: var(--ink);
+      white-space: pre-wrap; line-height: 1.45;
     }
     .card-actions {
       margin-top: auto; padding-top: 6px;
       display: flex; gap: 8px; flex-wrap: wrap;
     }
-    .btn-added {
-      background: var(--gold-bg); border-color: var(--gold); color: var(--espresso);
-    }
+    .btn-added { background: var(--red); color: var(--paper); }
 
-    /* SMETA TABLE SECTION */
+    /* SECTION BOXES */
     .section-box {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 22px; margin: 10px 0 28px;
+      background: var(--card);
+      border: 2px solid var(--ink);
+      box-shadow: 8px 8px 0px var(--ink);
+      padding: 24px; margin: 12px 0 30px;
     }
-    .section-box h2 { margin: 0 0 8px; font-size: 24px; font-weight: 400; }
-    .table-wrap { overflow-x: auto; margin-top: 14px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); }
-    th { font-size: 11px; color: var(--ink-soft); }
-    .verdict-ok { color: var(--ok); font-weight: 600; }
-
-    /* INTERACTIVE TZ BUILDER */
+    .section-kicker { font-size: 12px; font-weight: 700; color: var(--red); margin-bottom: 8px; }
+    .section-box h2 {
+      margin: 0 0 10px; font-size: clamp(24px, 3.5vw, 34px);
+      font-weight: 900; letter-spacing: -0.03em; line-height: 1.05;
+    }
     .builder-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px; margin: 14px 0;
+      gap: 12px; margin: 16px 0;
     }
     .field label {
-      display: block; font-size: 11px; font-weight: 700; color: var(--ink-soft); margin-bottom: 5px;
+      display: block; font-size: 11px; font-weight: 700; color: var(--ink); margin-bottom: 6px;
     }
     .field input, .field textarea {
-      width: 100%; padding: 10px 12px; border-radius: 9px;
-      border: 1px solid var(--border-strong); background: var(--bg);
-      font-size: 14px; color: var(--ink); outline: none;
+      width: 100%; padding: 10px 12px; border-radius: 0;
+      border: 2px solid var(--ink); background: var(--paper);
+      font-size: 14px; font-weight: 600; color: var(--ink); outline: none;
     }
-    .field input:focus, .field textarea:focus { border-color: var(--gold); }
+    .field input:focus, .field textarea:focus { border-color: var(--red); }
 
-    /* CLUB BANNER */
+    /* TABLE */
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 12px; border-bottom: 1.5px solid var(--ink); }
+    th { background: var(--ink); color: var(--paper); font-size: 11px; }
+    .verdict-ok { color: var(--red); font-weight: 700; }
+
+    /* DARK POSTER CLUB CTA */
     .club-box {
-      background: var(--espresso); color: var(--bg);
-      border: 1px solid var(--gold); border-radius: 18px;
-      padding: 32px 26px; margin-top: 24px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+      background: var(--ink); color: var(--paper);
+      border: 2px solid var(--ink); box-shadow: 10px 10px 0px var(--red);
+      padding: 32px 26px; margin-top: 26px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px;
     }
-    .club-box h2 { margin: 0 0 8px; font-size: 28px; font-weight: 400; }
-    .club-box h2 em { color: var(--gold-light); }
-    .club-box p { margin: 0; color: #C9BFB1; max-width: 560px; font-size: 15px; }
+    .club-box .poster-tag {
+      display: inline-block; background: var(--red); color: var(--paper);
+      padding: 5px 10px; font-size: 11px; font-weight: 700; margin-bottom: 12px;
+    }
+    .club-box h2 {
+      margin: 0 0 10px; font-size: clamp(28px, 4.5vw, 44px); line-height: 0.96;
+    }
+    .club-box h2 .inv {
+      display: inline-block; background: var(--paper); color: var(--ink);
+      padding: 2px 10px; margin-top: 6px;
+    }
+    .club-box p { margin: 0; color: rgba(236, 233, 226, 0.8); max-width: 560px; font-size: 15px; }
+
+    /* FOOTER STAMP */
+    .footer-stamp {
+      margin-top: 34px; padding-top: 16px; border-top: 2px solid var(--ink);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      font-size: 11px; font-weight: 700; color: var(--muted);
+    }
 
     /* STICKY COMBO BAR */
     .combo-bar {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
-      background: var(--espresso); color: var(--bg);
-      border-top: 1px solid var(--gold);
-      transform: translateY(110%); transition: transform 0.22s ease;
+      background: var(--ink); color: var(--paper);
+      border-top: 3px solid var(--red);
+      transform: translateY(110%); transition: transform 0.2s ease;
     }
     .combo-bar.open { transform: translateY(0); }
     .combo-inner {
-      max-width: 1120px; margin: 0 auto; padding: 14px 20px;
+      max-width: 1140px; margin: 0 auto; padding: 14px 20px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
 
     /* MODAL */
     .modal-bg {
-      position: fixed; inset: 0; background: rgba(23,20,18,0.6);
+      position: fixed; inset: 0; background: rgba(17,17,17,0.72);
       display: none; align-items: center; justify-content: center; padding: 20px; z-index: 60;
     }
     .modal-bg.open { display: flex; }
     .modal {
-      background: var(--bg-card); border: 1px solid var(--gold); border-radius: 16px;
+      background: var(--card); border: 2px solid var(--ink);
+      box-shadow: 10px 10px 0px var(--red);
       max-width: 560px; width: 100%; padding: 24px;
     }
-    .modal h3 { margin: 0 0 12px; font-size: 22px; font-weight: 400; }
+    .modal h3 { margin: 0 0 10px; font-size: 24px; font-weight: 900; letter-spacing: -0.02em; }
 
     /* TOAST */
     .toast {
-      position: fixed; top: 72px; right: 20px; z-index: 70;
-      background: var(--espresso); color: var(--gold-light);
-      border: 1px solid var(--gold); padding: 11px 16px; border-radius: 10px;
-      font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none;
-      transform: translateY(-8px); transition: all 0.2s ease;
+      position: fixed; top: 70px; right: 20px; z-index: 70;
+      background: var(--ink); color: var(--paper);
+      border: 2px solid var(--red); box-shadow: 5px 5px 0px var(--red);
+      padding: 11px 16px; font-size: 12px; font-weight: 700;
+      opacity: 0; pointer-events: none; transform: translateY(-8px); transition: all 0.18s ease;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 640px) {
-      .brand-pill { display: none; }
+      .brand-sub, .barcode { display: none; }
       .grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -271,27 +301,50 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#all" class="brand" onclick="setFilter('all')">
-        <span class="serif brand-title">ИИЧНИЦА</span>
-        <span class="mono brand-pill">Журнал практика · 10 выпусков</span>
+        <span class="mono brand-mark">ИИЧНИЦА · 2026</span>
+        <span class="mono brand-sub">ЖУРНАЛ ПРАКТИКА // 10 ВЫПУСКОВ</span>
       </a>
       <div class="top-actions">
         <button class="btn btn-sm" onclick="openAddModal()">+ Свой промпт</button>
-        <a href="#club-section" class="btn btn-dark btn-sm">Клуб «ИИчница»</a>
+        <a href="#club-section" class="btn btn-red btn-sm">Клуб</a>
       </div>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <div class="mono hero-kicker">ИНТЕРАКТИВНЫЙ СТАРТОВЫЙ ИИ-ПАК · 2026</div>
-      <h1 class="serif">Рабочие промпты, схемы и <em>открытая смета</em> без занудства.</h1>
-      <p class="hero-sub">
-        Здесь собраны все 10 выпусков из каруселей: от анти-подхалима и «Начальника штаба» до кино-света в Kling и живого конструктора ТЗ. Копируй в 1 клик, собирай свои связки и добавляй личные промпты.
+      <div class="hero-meta mono">
+        <span><span class="dot-accent"></span>СТАРТОВЫЙ ИИ-ПАК · 10 ВЫПУСКОВ КАРУСЕЛЕЙ</span>
+        <span class="barcode" aria-hidden="true">
+          <svg width="86" height="22" viewBox="0 0 86 22" fill="none">
+            <rect x="0" y="0" width="3" height="22" fill="#111111"/>
+            <rect x="6" y="0" width="1.5" height="22" fill="#111111"/>
+            <rect x="10" y="0" width="4" height="22" fill="#111111"/>
+            <rect x="17" y="0" width="2" height="22" fill="#111111"/>
+            <rect x="22" y="0" width="1.5" height="22" fill="#111111"/>
+            <rect x="27" y="0" width="5" height="22" fill="#111111"/>
+            <rect x="35" y="0" width="2" height="22" fill="#111111"/>
+            <rect x="40" y="0" width="3" height="22" fill="#111111"/>
+            <rect x="46" y="0" width="1.5" height="22" fill="#111111"/>
+            <rect x="51" y="0" width="4" height="22" fill="#111111"/>
+            <rect x="58" y="0" width="2" height="22" fill="#111111"/>
+            <rect x="63" y="0" width="4.5" height="22" fill="#111111"/>
+            <rect x="71" y="0" width="1.5" height="22" fill="#111111"/>
+            <rect x="76" y="0" width="3" height="22" fill="#111111"/>
+            <rect x="82" y="0" width="4" height="22" fill="#111111"/>
+          </svg>
+          <span>№ 001–011</span>
+        </span>
+      </div>
+
+      <h1 class="display">НЕ 50 ИИ.<br><span class="accent-red">А СИСТЕМА.</span></h1>
+      <p class="hero-lead">
+        Все 10 выпусков из каруселей в одном рабочем окне: анти-подхалим, «Начальник штаба», конструктор ТЗ в 4 строки, кино-свет в Kling и открытая смета блога. Копируй в 1 клик, собирай связки и добавляй свои команды.
       </p>
 
       <div id="deepBanner" class="deep-banner">
-        <div id="deepBannerText">Открыт выпуск по кодовому слову.</div>
-        <button class="btn btn-gold btn-sm" onclick="setFilter('all')">Показать все 10 выпусков</button>
+        <div id="deepBannerText" class="mono" style="font-size:12px;">ОТКРЫТ ВЫПУСК ПО КОДОВОМУ СЛОВУ.</div>
+        <button class="btn btn-red btn-sm" onclick="setFilter('all')">Показать все 10 выпусков</button>
       </div>
     </section>
 
@@ -308,104 +361,109 @@
 
     <!-- INTERACTIVE 4-LINE TZ CONSTRUCTOR -->
     <section id="tz-builder" class="section-box">
-      <div class="mono hero-kicker">ИНТЕРАКТИВНЫЙ КОНСТРУКТОР · ВЫПУСК № 003 (ТЗ)</div>
-      <h2 class="serif">Собери идеальное ТЗ для Claude или ChatGPT за 30 секунд</h2>
-      <p class="card-desc">Заполни 4 поля вместо «сделай красиво» и скопируй готовый промпт в 1 клик.</p>
+      <div class="mono section-kicker"><span class="dot-accent"></span>ВЫПУСК № 003 · ИНТЕРАКТИВНЫЙ КОНСТРУКТОР</div>
+      <h2>ТЗ В 4 СТРОКИ ВМЕСТО «СДЕЛАЙ КРАСИВО»</h2>
+      <p class="card-desc">Заполни 4 поля — получишь готовое ТЗ для Claude или ChatGPT с копированием в 1 клик.</p>
       <div class="builder-grid">
         <div class="field">
-          <label class="mono">1. Кто ты и в какой нише</label>
+          <label class="mono">01 / Кто ты и в какой нише</label>
           <input id="tzRole" placeholder="Например: владелец кофейни в центре Москвы" oninput="updateTzPreview()" />
         </div>
         <div class="field">
-          <label class="mono">2. Что нужно на выходе</label>
-          <input id="tzGoal" placeholder="Например: короткий пост для Instagram на 600 знаков" oninput="updateTzPreview()" />
+          <label class="mono">02 / Что нужно на выходе</label>
+          <input id="tzGoal" placeholder="Например: пост в Instagram на 600 знаков" oninput="updateTzPreview()" />
         </div>
         <div class="field">
-          <label class="mono">3. Для кого это</label>
+          <label class="mono">03 / Для кого это</label>
           <input id="tzAudience" placeholder="Например: офисные сотрудники 25-40 лет утром" oninput="updateTzPreview()" />
         </div>
         <div class="field">
-          <label class="mono">4. 1 пример или тон</label>
-          <input id="tzStyle" placeholder="Например: живой разговорный стиль, без штампов" oninput="updateTzPreview()" />
+          <label class="mono">04 / 1 пример или тон</label>
+          <input id="tzStyle" placeholder="Например: живой разговорный язык, без штампов" oninput="updateTzPreview()" />
         </div>
       </div>
       <div id="tzPreview" class="prompt-box"></div>
-      <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
-        <button class="btn btn-dark" onclick="copyText(document.getElementById('tzPreview').innerText)">Скопировать готовое ТЗ</button>
+      <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-red" onclick="copyText(document.getElementById('tzPreview').innerText)">Скопировать готовое ТЗ</button>
         <button class="btn" onclick="resetTz()">Очистить поля</button>
       </div>
     </section>
 
     <!-- OPEN SMETA TABLE -->
     <section id="smeta-section" class="section-box">
-      <div class="mono hero-kicker">ОТКРЫТАЯ СМЕТА БЛОГА · ВЫПУСК № 008 (СМЕТА)</div>
-      <h2 class="serif">Реальный стек: инструмент, цена и честный вердикт</h2>
-      <p class="card-desc">Веду блог как коммерческий объект: только то, что реально окупает время.</p>
+      <div class="mono section-kicker"><span class="dot-accent"></span>ВЫПУСК № 008 · ОТКРЫТАЯ СМЕТА БЛОГА</div>
+      <h2>СТЕК · ЦЕНА · ВЕРДИКТ ПРАКТИКА</h2>
+      <p class="card-desc">Веду блог как коммерческий объект: только инструменты, которые реально окупают время.</p>
       <div class="table-wrap">
         <table>
           <thead>
-            <tr>
-              <th class="mono">Инструмент</th>
-              <th class="mono">Роль в системе</th>
-              <th class="mono">Цена / мес</th>
-              <th class="mono">Вердикт практика</th>
+            <tr class="mono">
+              <th>Инструмент</th>
+              <th>Роль в системе</th>
+              <th>Цена / мес</th>
+              <th>Вердикт</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>Claude</strong></td>
               <td>Тексты, сценарии, проект «Начальник штаба»</td>
-              <td>~$20</td>
+              <td class="mono">~$20</td>
               <td class="verdict-ok">Окупился в 10x. Лучший живой русский язык.</td>
             </tr>
             <tr>
               <td><strong>ChatGPT</strong></td>
-              <td>Код, таблицы, автоматизация, черновая рутина</td>
-              <td>~$20</td>
+              <td>Код, таблицы, боты, черновая рутина</td>
+              <td class="mono">~$20</td>
               <td class="verdict-ok">Рабочая лошадка для структуры и скриптов.</td>
             </tr>
             <tr>
               <td><strong>Gemini + Kling</strong></td>
-              <td>Визуал, киношный аватар, обложки и разведка</td>
-              <td>~$20-30</td>
-              <td class="verdict-ok">Даёт картинку уровня кино без студии.</td>
+              <td>Разведка, обложки, киношный аватар и видео</td>
+              <td class="mono">~$20–30</td>
+              <td class="verdict-ok">Картинка уровня кино без камеры и студии.</td>
             </tr>
             <tr>
               <td><strong>GitHub Pages</strong></td>
-              <td>Хостинг интерактивных лид-магнитов (как эта страница)</td>
-              <td>0 ₽</td>
-              <td class="verdict-ok">Бесплатно, быстро, открывается с любого телефона.</td>
+              <td>Бесплатный хостинг интерактивных лид-магнитов</td>
+              <td class="mono">0 ₽</td>
+              <td class="verdict-ok">Открывается мгновенно с любого телефона.</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- CLUB CTA -->
+    <!-- DARK POSTER CLUB CTA -->
     <section id="club-section" class="club-box">
       <div>
-        <div class="mono" style="color:var(--gold-light); font-size:11px; margin-bottom:8px;">ЗАКРЫТЫЙ TELEGRAM-КЛУБ</div>
-        <h2 class="serif">Это 1 яйцо. <em>Вся ИИчница в клубе.</em></h2>
-        <p>
-          Каждую неделю разбираем 1 проверенную связку из США и личной практики: готовые ИИ-агенты, полная версия «Начальника штаба», промпты кино-света и закрытый чат предпринимателей.
+        <div class="mono poster-tag">ЗАКРЫТЫЙ TELEGRAM-КЛУБ · 2026</div>
+        <h2 class="display">ЭТО 1 ЯЙЦО.<br><span class="inv">ВСЯ ИИЧНИЦА В КЛУБЕ.</span></h2>
+        <p style="margin-top:14px;">
+          1 рабочая связка в неделю без воды и курсов на 80 уроков: полная версия «Начальника штаба», разбор кино-света, адаптированные западные связки и чат практиков.
         </p>
       </div>
       <div style="display:flex; flex-direction:column; gap:10px;">
-        <button class="btn btn-gold" onclick="copyText('КЛУБ'); showToast('Слово КЛУБ скопировано — отправь его в Директ или Telegram!')">Хочу в клуб «ИИчница»</button>
-        <span style="font-size:12px; color:#A89B8C; text-align:center;">Отправь слово «КЛУБ» в Директ Instagram</span>
+        <button class="btn btn-red" onclick="copyText('КЛУБ'); showToast('Слово КЛУБ скопировано — отправь его в Директ!')">ЗАЙТИ В КЛУБ «ИИЧНИЦА»</button>
+        <span class="mono" style="font-size:10px; color:rgba(236,233,226,0.65); text-align:center;">КОДОВОЕ СЛОВО В ДИРЕКТ: КЛУБ</span>
       </div>
     </section>
+
+    <footer class="footer-stamp mono">
+      <span>ЖУРНАЛ ПРАКТИКА · NOTHING HERE IS REAL. КРОМЕ РЕЗУЛЬТАТА.</span>
+      <span>ИИЧНИЦА // 2026</span>
+    </footer>
   </main>
 
   <!-- STICKY COMBO BAR -->
   <div id="comboBar" class="combo-bar">
     <div class="combo-inner">
-      <div>
-        <strong style="color:var(--gold-light);">Связка промптов: <span id="comboCount">0</span> шт.</strong>
-        <span style="font-size:13px; color:#C9BFB1; margin-left:8px;">Соберутся в один готовый запрос для Claude / ChatGPT</span>
+      <div class="mono" style="font-size:12px;">
+        <span style="color:var(--red-dark); font-weight:800;">СВЯЗКА: <span id="comboCount">0</span> ШТ.</span>
+        <span style="color:rgba(236,233,226,0.75); margin-left:10px;">ОБЪЕДИНЯЮТСЯ В ОДИН ЗАПРОС</span>
       </div>
       <div style="display:flex; gap:8px;">
-        <button class="btn btn-gold btn-sm" onclick="copyCombo()">Скопировать всю связку</button>
+        <button class="btn btn-red btn-sm" onclick="copyCombo()">Скопировать связку</button>
         <button class="btn btn-sm" onclick="clearCombo()">Очистить</button>
       </div>
     </div>
@@ -414,8 +472,9 @@
   <!-- ADD CUSTOM PROMPT MODAL -->
   <div id="addModal" class="modal-bg" onclick="if(event.target===this) closeAddModal()">
     <div class="modal">
-      <h3 class="serif">Добавить свой промпт в базу</h3>
-      <p class="card-desc" style="margin-bottom:14px;">Сохранится локально в твоём браузере — удобно держать любимые команды в одном месте.</p>
+      <div class="mono section-kicker"><span class="dot-accent"></span>ЛИЧНАЯ БАЗА</div>
+      <h3>ДОБАВИТЬ СВОЙ ПРОМПТ</h3>
+      <p class="card-desc" style="margin-bottom:14px;">Сохраняется локально в браузере — твои команды всегда под рукой.</p>
       <div class="field" style="margin-bottom:10px;">
         <label class="mono">Название</label>
         <input id="customTitle" placeholder="Например: Разбор коммерческого предложения" />
@@ -429,40 +488,40 @@
         <textarea id="customPrompt" rows="4" placeholder="Вставь сюда рабочий текст промпта..."></textarea>
       </div>
       <div style="display:flex; gap:10px; justify-content:flex-end;">
-        <button class="btn" onclick="closeAddModal()">Отмена</button>
-        <button class="btn btn-dark" onclick="saveCustomPrompt()">Сохранить в мою базу</button>
+        <button class="btn btn-sm" onclick="closeAddModal()">Отмена</button>
+        <button class="btn btn-red btn-sm" onclick="saveCustomPrompt()">Сохранить</button>
       </div>
     </div>
   </div>
 
-  <div id="toast" class="toast">Скопировано в буфер</div>
+  <div id="toast" class="toast mono">СКОПИРОВАНО В БУФЕР</div>
 
   <script>
     const PACKS = [
-      { id: "all", label: "Все 10 выпусков", code: "ALL" },
-      { id: "kritik", label: "№001 КРИТИК", code: "КРИТИК" },
-      { id: "shtab", label: "№002 ШТАБ", code: "ШТАБ" },
-      { id: "tz", label: "№003 ТЗ", code: "ТЗ" },
-      { id: "sistema", label: "№005 СИСТЕМА", code: "СИСТЕМА" },
-      { id: "cifra", label: "№006 ЦИФРА", code: "ЦИФРА" },
-      { id: "kino", label: "№007 КИНО", code: "КИНО" },
-      { id: "smeta", label: "№008 СМЕТА", code: "СМЕТА" },
-      { id: "klub", label: "№009 КЛУБ", code: "КЛУБ" },
-      { id: "trio", label: "№010 ТРИО", code: "ТРИО" },
-      { id: "start", label: "№011 СТАРТ", code: "СТАРТ" },
-      { id: "custom", label: "Мои промпты", code: "МОИ" }
+      { id: "all", label: "Все 10 выпусков" },
+      { id: "kritik", label: "№001 КРИТИК" },
+      { id: "shtab", label: "№002 ШТАБ" },
+      { id: "tz", label: "№003 ТЗ" },
+      { id: "sistema", label: "№005 СИСТЕМА" },
+      { id: "cifra", label: "№006 ЦИФРА" },
+      { id: "kino", label: "№007 КИНО" },
+      { id: "smeta", label: "№008 СМЕТА" },
+      { id: "klub", label: "№009 КЛУБ" },
+      { id: "trio", label: "№010 ТРИО" },
+      { id: "start", label: "№011 СТАРТ" },
+      { id: "custom", label: "МОИ ПРОМПТЫ" }
     ];
 
     const BASE_ITEMS = [
       {
         id: "p1_1", pack: "kritik", issue: "№ 001 · КРИТИК", tool: "ChatGPT / Claude",
-        title: "Анти-подхалим (выключаем режим «да-да»)",
+        title: "Анти-подхалим (выключаем «да-да»)",
         desc: "Вставь в начало любого чата, чтобы нейросеть перестала льстить и начала реально проверять идею.",
         prompt: "Не соглашайся со мной по умолчанию. Разнеси эту идею как жёсткий, но конструктивный партнёр: найди 3 слабых места, где я потеряю время или деньги, и если не знаешь точно, так и скажи."
       },
       {
         id: "p1_2", pack: "kritik", issue: "№ 001 · КРИТИК", tool: "Claude / ChatGPT",
-        title: "Режим независимого совета директоров",
+        title: "Независимый совет директоров",
         desc: "Проверка решения сразу с 3 ролей: финансист, скептичный клиент и практик.",
         prompt: "Оцени моё решение с трёх позиций: 1) Финансист (где кассовый разрыв и лишние расходы), 2) Скептичный клиент (почему я это НЕ куплю), 3) Практик (что сломается в первый месяц). Коротко, по пунктам, без лести."
       },
@@ -474,13 +533,13 @@
       },
       {
         id: "p2_2", pack: "shtab", issue: "№ 002 · ШТАБ", tool: "Claude Projects",
-        title: "Каркас из 3 файлов памяти (для Projects)",
-        desc: "Загрузи 3 коротких файла в проект один раз, чтобы больше никогда не объяснять контекст с нуля.",
+        title: "Каркас из 3 файлов памяти",
+        desc: "Загрузи 3 коротких файла в проект один раз, чтобы больше не объяснять контекст с нуля.",
         prompt: "Создай со мной 3 коротких файла памяти для проекта: 1) КТО Я (ниша, опыт, цели на 90 дней), 2) МОИ ПРАВИЛА (что для меня важно, что под запретом), 3) МОЙ СТИЛЬ (тон голоса, 3 примера моих текстов). Задай мне 7 вопросов, чтобы заполнить их за 5 минут."
       },
       {
         id: "p3_1", pack: "tz", issue: "№ 003 · ТЗ", tool: "Claude / ChatGPT",
-        title: "Шаблон ТЗ в 4 строки (вместо «сделай красиво»)",
+        title: "Шаблон ТЗ в 4 строки",
         desc: "Добавляй перед любым рабочим запросом — разница видна с первого ответа.",
         prompt: "1. Кто я: [ниша и роль].\n2. Что нужно на выходе: [формат, объём, цель].\n3. Для кого это: [целевая аудитория и её боль].\n4. Ориентир по стилю: [1 живой пример или запрет на штампы].\nЗадача: [опиши задачу]."
       },
@@ -492,13 +551,13 @@
       },
       {
         id: "p5_1", pack: "sistema", issue: "№ 005 · СИСТЕМА", tool: "Claude / ChatGPT",
-        title: "Ревизия «кладбища сохранёнок» за 10 минут",
+        title: "Ревизия «кладбища сохранёнок»",
         desc: "Превращает накопленные закладки и идеи в 1 конкретный шаг на этой неделе.",
         prompt: "Вот список моих сохранённых идей и инструментов: [вставь список]. Выбери 1 инструмент, который сэкономит мне больше всего времени уже на этой неделе, и распиши внедрение на 20 минут. Остальное отправь в архив."
       },
       {
         id: "p6_1", pack: "cifra", issue: "№ 006 · ЦИФРА", tool: "ChatGPT / Claude",
-        title: "Страховка от выдуманных цифр и ссылок",
+        title: "Страховка от выдуманных цифр",
         desc: "Выключает фантазию ИИ перед отчётами, сметами и презентациями клиентам.",
         prompt: "Если не знаешь точную цифру или источник, прямо так и напиши: «нет точных данных». Не выдумывай исследования. К каждой цифре укажи источник и уровень уверенности в процентах."
       },
@@ -510,37 +569,37 @@
       },
       {
         id: "p7_1", pack: "kino", issue: "№ 007 · КИНО", tool: "Kling AI / Gemini",
-        title: "Промпт света Old Money Cinema (убираем «пластик»)",
+        title: "Свет «Пластик или кино» (Kling)",
         desc: "Готовая световая формула: 1 тёплая лампа сбоку + тень + 35mm + плёночное зерно.",
         prompt: "Cinematic 35mm film still, f/1.8 shallow depth of field, moody dark luxury study interior, single warm tungsten practical lamp from the side creating natural half-face shadow (chiaroscuro), subtle cool rim light on hair, natural skin texture with visible pores, fine 35mm Kodak film grain, zero plastic sheen, A24 documentary color grade."
       },
       {
         id: "p7_2", pack: "kino", issue: "№ 007 · КИНО", tool: "Kling AI",
-        title: "Настройка движения камеры для живого аватара",
+        title: "Живое движение камеры для аватара",
         desc: "Делает кадр живым без дёрганых нейросетевых артефактов.",
         prompt: "Subtle natural breathing and calm confident hand gestures, slight slow push-in on 35mm lens, steady eye contact with camera, natural micro-expressions, realistic cloth movement, 24fps cinematic motion."
       },
       {
-        id: "p8_1", pack: "smeta", issue: "№ 008 · СМЕТА", tool: "Claude / Google Sheets",
-        title: "Еженедельный разбор сметы ИИ-инструментов",
-        desc: "Помогает не платить за 10 лишних подписок и оставлять только то, что реально работает.",
+        id: "p8_1", pack: "smeta", issue: "№ 008 · СМЕТА", tool: "Claude / Sheets",
+        title: "Разбор сметы ИИ-подписок",
+        desc: "Помогает не платить за 10 лишних сервисов и оставлять только рабочее.",
         prompt: "Вот список моих ИИ-подписок и сколько часов в неделю я в них провожу: [список]. Посчитай реальную стоимость часа, отметь дублирующие сервисы и скажи, какие подписки отменить прямо сегодня."
       },
       {
         id: "p9_1", pack: "klub", issue: "№ 009 · КЛУБ", tool: "Claude / ChatGPT",
-        title: "Воскресный ритуал на 15 минут (52 связки за год)",
-        desc: "1 простая привычка вместо бесконечных курсов на 80 уроков.",
+        title: "Воскресный ритуал на 15 минут",
+        desc: "1 простая привычка вместо бесконечных курсов на 80 уроков (52 связки за год).",
         prompt: "На этой неделе больше всего времени и нервов у меня забрала задача: [опиши задачу]. Собери под неё 1 готовый рабочий промпт или мини-схему, чтобы с понедельника закрывать её в 3 раза быстрее."
       },
       {
         id: "p10_1", pack: "trio", issue: "№ 010 · ТРИО", tool: "Claude + GPT + Gemini",
-        title: "Матрица Трио: какую нейросеть открыть под задачу",
-        desc: "Шпаргалка на каждый день: больше никакого хаоса из 50 вкладок.",
+        title: "Матрица Трио на каждый день",
+        desc: "Шпаргалка: какую нейросеть открыть под конкретную задачу.",
         prompt: "ПРАВИЛО ТРИО:\n• Тексты, сценарии, письма клиентам, смысл -> Claude.\n• Код, скрипты, таблицы, боты, расчёты -> ChatGPT.\n• Веб-разведка, фото, обложки, видео -> Gemini + Kling."
       },
       {
         id: "p11_1", pack: "start", issue: "№ 011 · СТАРТ", tool: "Claude / ChatGPT",
-        title: "Формула первого запуска без строчки кода",
+        title: "Формула запуска без строчки кода",
         desc: "Начинай любой цифровой проект (бот, сайт, таблицу) с этих 3 фраз.",
         prompt: "Я не программист. Мне нужно получить готовый результат: [опиши, что должно работать]. Объясни план в 3 простых шагах без жаргона и скажи, какую первую кнопку мне нажать прямо сейчас."
       }
@@ -550,9 +609,7 @@
     let comboIds = [];
     let customItems = JSON.parse(localStorage.getItem("iichnitsa_custom_prompts") || "[]");
 
-    function allItems() {
-      return [...BASE_ITEMS, ...customItems];
-    }
+    function allItems() { return [...BASE_ITEMS, ...customItems]; }
 
     function showToast(msg) {
       const t = document.getElementById("toast");
@@ -564,12 +621,12 @@
 
     function copyText(text) {
       navigator.clipboard.writeText(text).then(() => {
-        showToast("Скопировано — вставляй в Claude или ChatGPT");
+        showToast("СКОПИРОВАНО — ВСТАВЛЯЙ В CLAUDE ИЛИ CHATGPT");
       }).catch(() => {
         const ta = document.createElement("textarea");
         ta.value = text; document.body.appendChild(ta); ta.select();
         document.execCommand("copy"); document.body.removeChild(ta);
-        showToast("Скопировано в буфер");
+        showToast("СКОПИРОВАНО В БУФЕР");
       });
     }
 
@@ -578,8 +635,7 @@
     }
 
     function renderChips() {
-      const wrap = document.getElementById("chips");
-      wrap.innerHTML = PACKS.map(p => `
+      document.getElementById("chips").innerHTML = PACKS.map(p => `
         <button class="chip ${activePack === p.id ? 'active' : ''}" onclick="setFilter('${p.id}')">${p.label}</button>
       `).join("");
     }
@@ -594,22 +650,17 @@
         const p = PACKS.find(x => x.id === packId);
         if (p) {
           document.getElementById("deepBannerText").innerHTML =
-            `Открыт раздел <strong>${p.label}</strong> — забирай промпты ниже или открой всю базу из 10 выпусков.`;
+            `ОТКРЫТ РАЗДЕЛ <strong>${p.label}</strong> — ЗАБИРАЙ ПРОМПТЫ НИЖЕ ИЛИ ОТКРОЙ ВСЕ 10 ВЫПУСКОВ.`;
           document.getElementById("deepBanner").classList.add("show");
         }
       }
       renderChips();
       renderCards();
       if (packId === "smeta") scrollToEl("smeta-section");
-      if (packId === "tz") setTimeout(() => {}, 50);
     }
 
     function toggleCombo(id) {
-      if (comboIds.includes(id)) {
-        comboIds = comboIds.filter(x => x !== id);
-      } else {
-        comboIds.push(id);
-      }
+      comboIds = comboIds.includes(id) ? comboIds.filter(x => x !== id) : [...comboIds, id];
       document.getElementById("comboCount").textContent = comboIds.length;
       document.getElementById("comboBar").classList.toggle("open", comboIds.length > 0);
       renderCards();
@@ -619,7 +670,7 @@
       const items = allItems().filter(x => comboIds.includes(x.id));
       const joined = items.map((x, i) => `### Шаг ${i+1}: ${x.title}\n${x.prompt}`).join("\n\n---\n\n");
       copyText(joined);
-      showToast(`Связка из ${items.length} промптов скопирована!`);
+      showToast(`СВЯЗКА ИЗ ${items.length} ПРОМПТОВ СКОПИРОВАНА`);
     }
 
     function clearCombo() {
@@ -633,7 +684,7 @@
       localStorage.setItem("iichnitsa_custom_prompts", JSON.stringify(customItems));
       comboIds = comboIds.filter(x => x !== id);
       renderCards();
-      showToast("Промпт удалён");
+      showToast("ПРОМПТ УДАЛЁН");
     }
 
     function renderCards() {
@@ -645,9 +696,7 @@
       });
       const grid = document.getElementById("cardsGrid");
       if (!list.length) {
-        grid.innerHTML = `<div class="section-box" style="grid-column:1/-1;text-align:center;">
-          Ничего не найдено. Нажми «Все 10 выпусков» или добавь свой промпт кнопкой сверху.
-        </div>`;
+        grid.innerHTML = `<div class="section-box" style="grid-column:1/-1;text-align:center;">Ничего не найдено. Нажми «Все 10 выпусков» или добавь свой промпт сверху.</div>`;
         return;
       }
       grid.innerHTML = list.map(item => {
@@ -656,8 +705,8 @@
         return `
           <article class="card">
             <div class="card-top">
-              <span class="mono card-issue">${item.issue}</span>
-              <span class="card-tool">${item.tool}</span>
+              <span class="mono card-tag">${item.issue}</span>
+              <span class="mono card-tool">${item.tool}</span>
             </div>
             <h3>${item.title}</h3>
             <p class="card-desc">${item.desc}</p>
@@ -699,13 +748,13 @@
       const title = document.getElementById("customTitle").value.trim();
       const tool = document.getElementById("customTool").value.trim() || "Claude / ChatGPT";
       const prompt = document.getElementById("customPrompt").value.trim();
-      if (!title || !prompt) { showToast("Заполни название и текст промпта"); return; }
+      if (!title || !prompt) { showToast("ЗАПОЛНИ НАЗВАНИЕ И ТЕКСТ"); return; }
       customItems.unshift({
         id: "cust_" + Date.now(),
         pack: "custom",
         issue: "МОЙ ПРОМПТ",
         tool, title,
-        desc: "Сохранён локально в твоём браузере.",
+        desc: "Сохранён локально в браузере.",
         prompt
       });
       localStorage.setItem("iichnitsa_custom_prompts", JSON.stringify(customItems));
@@ -713,10 +762,9 @@
       document.getElementById("customPrompt").value = "";
       closeAddModal();
       setFilter("custom");
-      showToast("Промпт добавлен в твою базу!");
+      showToast("ПРОМПТ СОХРАНЁН В БАЗУ");
     }
 
-    // Init from URL hash (#kritik, #shtab, #tz, etc.)
     const initHash = (location.hash || "").replace("#", "").toLowerCase();
     if (PACKS.some(p => p.id === initHash)) activePack = initHash;
     updateTzPreview();
