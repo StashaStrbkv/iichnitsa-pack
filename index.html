@@ -3,28 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ЖУРНАЛ ПРАКТИКА · ИИЧНИЦА // 10 ВЫПУСКОВ</title>
+  <title>ТИХИЙ КАБИНЕТ · ИИЧНИЦА // 10 ВЫПУСКОВ</title>
   <meta name="description" content="Интерактивная база промптов, ИИ-агентов, кино-света и открытая смета блога от клуба ИИчница. Поиск, конструктор ТЗ, связки и копирование в 1 клик." />
   <style>
     :root {
-      --paper: #ECE9E2;
-      --card: #F6F4EE;
-      --ink: #111111;
+      --concrete: #1D1C1A;
+      --concrete-2: #262421;
+      --concrete-3: #2E2B27;
+      --paper: #ECE7DE;
+      --paper-soft: #E1D9CC;
+      --ink-dark: #171513;
+      --ink-light: #ECE9E2;
+      --muted-light: #A69D90;
+      --muted-dark: #5E554B;
       --red: #D9381E;
-      --red-dark: #F05438;
-      --muted: rgba(17, 17, 17, 0.62);
-      --hairline: rgba(17, 17, 17, 0.18);
+      --red-bright: #F05438;
+      --line-light: rgba(236, 233, 226, 0.22);
+      --line-strong: rgba(236, 233, 226, 0.38);
+      --line-dark: rgba(23, 21, 19, 0.16);
     }
 
     * { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--paper);
-      color: var(--ink);
+      background: var(--concrete);
+      color: var(--ink-light);
       font-family: "Helvetica Neue", Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
-      line-height: 1.48;
+      line-height: 1.5;
     }
     body { padding-bottom: 112px; }
     button, input, textarea { font-family: inherit; }
@@ -42,86 +49,92 @@
       text-transform: uppercase;
     }
 
-    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
-    .dot-accent {
-      display: inline-block;
-      width: 9px; height: 9px;
-      background: var(--red);
-      margin-right: 9px;
-      vertical-align: 0px;
+    .dot {
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--red); margin-right: 9px; vertical-align: 0px;
     }
-    .dark-block .dot-accent { background: var(--red-dark); }
 
     /* TOPBAR */
     .topbar {
       position: sticky; top: 0; z-index: 40;
-      background: var(--paper);
-      border-bottom: 2px solid var(--ink);
+      background: rgba(29, 28, 26, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line-strong);
     }
     .topbar-inner {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 14px; padding: 12px 0;
+      gap: 12px; padding: 13px 0;
     }
     .brand {
-      display: inline-flex; align-items: center; gap: 12px;
-      text-decoration: none; color: var(--ink);
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--ink-light);
+      font-size: 12px; font-weight: 700;
     }
-    .brand-mark {
-      background: var(--ink); color: var(--paper);
-      padding: 5px 10px; font-size: 13px; font-weight: 800;
-    }
-    .brand-sub { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .brand-sub { color: var(--muted-light); font-weight: 600; }
     .top-actions { display: flex; align-items: center; gap: 8px; }
 
-    /* BUTTONS — SHARP SWISS POSTER */
+    /* BUTTONS */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 9px 14px; border-radius: 0;
-      font-family: "SF Mono", Menlo, Monaco, monospace;
+      padding: 8px 14px; border-radius: 0;
+      font-family: "SF Mono", Menlo, monospace;
       font-size: 11px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;
-      cursor: pointer; border: 2px solid var(--ink);
-      background: var(--card); color: var(--ink); text-decoration: none;
-      box-shadow: 3px 3px 0px var(--ink);
-      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.1s ease;
+      cursor: pointer; border: 1px solid var(--line-strong);
+      background: transparent; color: var(--ink-light); text-decoration: none;
+      transition: all 0.15s ease;
     }
-    .btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0px var(--ink); }
-    .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0px var(--ink); }
-    .btn-dark { background: var(--ink); color: var(--paper); }
-    .btn-red { background: var(--red); color: var(--paper); border-color: var(--ink); }
-    .btn-sm { padding: 7px 11px; font-size: 11px; }
+    .btn:hover { border-color: var(--ink-light); background: var(--concrete-3); }
+    .btn-red {
+      background: var(--red); border-color: var(--red); color: var(--ink-light);
+    }
+    .btn-red:hover { background: var(--red-bright); border-color: var(--red-bright); }
+    .btn-dark-card {
+      background: var(--ink-dark); border-color: var(--ink-dark); color: var(--paper);
+    }
+    .btn-dark-card:hover { background: #2D2A26; border-color: #2D2A26; }
+    .btn-ghost-card {
+      background: transparent; border: 1px solid #9F9383; color: var(--ink-dark);
+    }
+    .btn-ghost-card:hover { border-color: var(--ink-dark); background: var(--paper-soft); }
+    .btn-added-card {
+      background: var(--red); border-color: var(--red); color: var(--ink-light);
+    }
+    .btn-sm { padding: 7px 11px; font-size: 10.5px; }
 
     /* HERO */
     .hero {
       padding: 36px 0 28px;
-      border-bottom: 2px solid var(--ink);
+      border-bottom: 1px solid var(--line-light);
     }
     .hero-meta {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; flex-wrap: wrap; margin-bottom: 18px;
-      font-size: 12px; font-weight: 700; color: var(--red);
+      gap: 12px; flex-wrap: wrap; margin-bottom: 22px;
+      font-size: 11px; font-weight: 600; color: var(--muted-light);
     }
-    .barcode { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.35fr 1fr; gap: 28px; align-items: end;
+    }
+    .kicker { font-size: 11px; font-weight: 700; color: var(--red-bright); margin-bottom: 10px; }
     .hero h1 {
-      margin: 0 0 16px;
-      font-size: clamp(34px, 6.2vw, 68px);
-      color: var(--ink);
+      margin: 0; font-size: clamp(36px, 6vw, 66px); color: var(--ink-light);
     }
-    .hero h1 .accent-red { color: var(--red); }
+    .hero h1 .accent { color: var(--red-bright); }
     .hero-lead {
-      max-width: 720px; margin: 0 0 20px;
-      font-size: 17px; font-weight: 500; color: var(--ink); opacity: 0.85;
-      border-left: 5px solid var(--red); padding-left: 16px;
+      margin: 0; font-size: 15px; color: var(--muted-light);
+      border-left: 3px solid var(--red); padding-left: 16px; line-height: 1.6;
     }
 
     .deep-banner {
       display: none; align-items: center; justify-content: space-between; gap: 14px;
-      flex-wrap: wrap; padding: 14px 18px; margin-top: 16px;
-      background: var(--ink); color: var(--paper);
-      border: 2px solid var(--ink); box-shadow: 6px 6px 0px var(--red);
+      flex-wrap: wrap; padding: 14px 18px; margin-top: 22px;
+      background: var(--concrete-2); border: 1px solid var(--line-strong);
+      border-left: 4px solid var(--red);
     }
     .deep-banner.show { display: flex; }
-    .deep-banner strong { color: var(--red-dark); }
+    .deep-banner strong { color: var(--red-bright); }
 
     /* CONTROLS */
     .controls {
@@ -131,167 +144,164 @@
     .search-row { display: flex; gap: 10px; flex-wrap: wrap; }
     .search-input {
       flex: 1; min-width: 240px; padding: 12px 15px; border-radius: 0;
-      border: 2px solid var(--ink); background: var(--card);
-      font-size: 15px; font-weight: 600; color: var(--ink); outline: none;
-      box-shadow: 4px 4px 0px var(--ink);
+      border: 1px solid #4A453E; background: var(--concrete-2);
+      font-size: 14.5px; color: var(--ink-light); outline: none;
     }
-    .search-input:focus { border-color: var(--red); box-shadow: 4px 4px 0px var(--red); }
+    .search-input::placeholder { color: #8A8175; }
+    .search-input:focus { border-color: var(--red); }
 
-    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chips { display: flex; gap: 7px; flex-wrap: wrap; }
     .chip {
       padding: 7px 12px; border-radius: 0;
       font-family: "SF Mono", Menlo, monospace;
-      font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-      border: 2px solid var(--ink); background: var(--card); color: var(--ink);
-      cursor: pointer; transition: all 0.1s ease;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      border: 1px solid #423E38; background: var(--concrete-2); color: #C9C0B3;
+      cursor: pointer; transition: all 0.14s ease;
     }
-    .chip:hover { background: var(--ink); color: var(--paper); }
+    .chip:hover { border-color: var(--ink-light); color: var(--ink-light); }
     .chip.active {
-      background: var(--red); color: var(--paper); border-color: var(--ink);
-      box-shadow: 3px 3px 0px var(--ink);
+      background: var(--red); color: var(--ink-light); border-color: var(--red);
     }
 
-    /* CARDS GRID */
+    /* CARDS — WARM BEIGE SHEETS ON DARK CONCRETE */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(325px, 1fr));
       gap: 20px;
       padding: 16px 0 34px;
     }
     .card {
-      background: var(--card);
-      border: 2px solid var(--ink);
-      box-shadow: 7px 7px 0px var(--ink);
-      padding: 20px;
+      background: var(--paper);
+      color: var(--ink-dark);
+      border: 1px solid var(--paper);
+      box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.55);
+      padding: 22px;
       display: flex; flex-direction: column; gap: 12px;
     }
     .card-top {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding-bottom: 10px; border-bottom: 1px solid var(--hairline);
+      padding-bottom: 10px; border-bottom: 1px solid var(--line-dark);
     }
     .card-tag {
-      display: inline-block; background: var(--red); color: var(--paper);
-      padding: 4px 8px; font-size: 11px; font-weight: 700;
+      display: inline-block; background: var(--red); color: var(--ink-light);
+      padding: 4px 9px; font-size: 10.5px; font-weight: 700;
     }
-    .card-tool {
-      font-size: 11px; font-weight: 700; color: var(--muted);
-    }
+    .card-tool { font-size: 10.5px; font-weight: 700; color: var(--muted-dark); }
     .card h3 {
-      margin: 0; font-size: 21px; font-weight: 800; line-height: 1.15; letter-spacing: -0.025em;
+      margin: 0; font-size: 20px; font-weight: 800; line-height: 1.18; letter-spacing: -0.02em;
     }
-    .card-desc { margin: 0; font-size: 14px; font-weight: 500; color: var(--muted); }
+    .card-desc { margin: 0; font-size: 13.5px; color: var(--muted-dark); }
     .prompt-box {
-      background: var(--paper);
-      border: 1.5px solid var(--ink);
-      border-left: 5px solid var(--red);
+      background: var(--paper-soft);
+      border-left: 3px solid var(--red);
       padding: 13px 14px;
-      font-size: 14px; font-weight: 600; color: var(--ink);
-      white-space: pre-wrap; line-height: 1.45;
+      font-size: 13.5px; font-weight: 500; color: var(--ink-dark);
+      white-space: pre-wrap; line-height: 1.5;
     }
     .card-actions {
       margin-top: auto; padding-top: 6px;
       display: flex; gap: 8px; flex-wrap: wrap;
     }
-    .btn-added { background: var(--red); color: var(--paper); }
 
-    /* SECTION BOXES */
-    .section-box {
-      background: var(--card);
-      border: 2px solid var(--ink);
-      box-shadow: 8px 8px 0px var(--ink);
-      padding: 24px; margin: 12px 0 30px;
+    /* EDITORIAL SECTIONS (TZ BUILDER & SMETA) */
+    .section-paper {
+      background: var(--paper);
+      color: var(--ink-dark);
+      box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.55);
+      padding: 26px 24px; margin: 12px 0 30px;
     }
-    .section-kicker { font-size: 12px; font-weight: 700; color: var(--red); margin-bottom: 8px; }
-    .section-box h2 {
-      margin: 0 0 10px; font-size: clamp(24px, 3.5vw, 34px);
-      font-weight: 900; letter-spacing: -0.03em; line-height: 1.05;
+    .section-dark {
+      background: var(--concrete-2);
+      color: var(--ink-light);
+      border: 1px solid #3D3934;
+      padding: 26px 24px; margin: 12px 0 30px;
+    }
+    .section-paper h2, .section-dark h2 {
+      margin: 0 0 8px; font-size: clamp(22px, 3.2vw, 32px);
+      font-weight: 800; letter-spacing: -0.025em; line-height: 1.08;
     }
     .builder-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px; margin: 16px 0;
     }
     .field label {
-      display: block; font-size: 11px; font-weight: 700; color: var(--ink); margin-bottom: 6px;
+      display: block; font-size: 10.5px; font-weight: 700; color: var(--muted-dark); margin-bottom: 6px;
     }
     .field input, .field textarea {
       width: 100%; padding: 10px 12px; border-radius: 0;
-      border: 2px solid var(--ink); background: var(--paper);
-      font-size: 14px; font-weight: 600; color: var(--ink); outline: none;
+      border: 1px solid #B5A998; background: #F5F1E9;
+      font-size: 14px; color: var(--ink-dark); outline: none;
     }
     .field input:focus, .field textarea:focus { border-color: var(--red); }
 
-    /* TABLE */
+    /* SMETA TABLE */
     .table-wrap { overflow-x: auto; margin-top: 14px; }
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 12px; border-bottom: 1.5px solid var(--ink); }
-    th { background: var(--ink); color: var(--paper); font-size: 11px; }
-    .verdict-ok { color: var(--red); font-weight: 700; }
+    th, td { text-align: left; padding: 12px; border-bottom: 1px solid var(--line-light); }
+    th { font-size: 10.5px; color: var(--muted-light); border-bottom: 1px solid var(--line-strong); }
+    .verdict-ok { color: var(--red-bright); font-weight: 600; }
 
-    /* DARK POSTER CLUB CTA */
+    /* CLUB BANNER */
     .club-box {
-      background: var(--ink); color: var(--paper);
-      border: 2px solid var(--ink); box-shadow: 10px 10px 0px var(--red);
-      padding: 32px 26px; margin-top: 26px;
+      background: var(--concrete-3);
+      border: 1px solid #4A433B;
+      border-left: 5px solid var(--red);
+      padding: 32px 26px; margin-top: 24px;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px;
     }
-    .club-box .poster-tag {
-      display: inline-block; background: var(--red); color: var(--paper);
-      padding: 5px 10px; font-size: 11px; font-weight: 700; margin-bottom: 12px;
-    }
     .club-box h2 {
-      margin: 0 0 10px; font-size: clamp(28px, 4.5vw, 44px); line-height: 0.96;
+      margin: 0 0 10px; font-size: clamp(26px, 4.2vw, 40px); color: var(--ink-light);
     }
-    .club-box h2 .inv {
-      display: inline-block; background: var(--paper); color: var(--ink);
-      padding: 2px 10px; margin-top: 6px;
-    }
-    .club-box p { margin: 0; color: rgba(236, 233, 226, 0.8); max-width: 560px; font-size: 15px; }
+    .club-box p { margin: 0; color: #B8AEA0; max-width: 560px; font-size: 14.5px; }
 
-    /* FOOTER STAMP */
+    /* FOOTER */
     .footer-stamp {
-      margin-top: 34px; padding-top: 16px; border-top: 2px solid var(--ink);
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-      font-size: 11px; font-weight: 700; color: var(--muted);
+      margin-top: 34px; padding-top: 14px; border-top: 1px solid var(--line-strong);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      font-size: 11px; color: var(--muted-light);
     }
 
     /* STICKY COMBO BAR */
     .combo-bar {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
-      background: var(--ink); color: var(--paper);
-      border-top: 3px solid var(--red);
+      background: #141311; color: var(--ink-light);
+      border-top: 2px solid var(--red);
       transform: translateY(110%); transition: transform 0.2s ease;
     }
     .combo-bar.open { transform: translateY(0); }
     .combo-inner {
-      max-width: 1140px; margin: 0 auto; padding: 14px 20px;
+      max-width: 1120px; margin: 0 auto; padding: 14px 20px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
 
     /* MODAL */
     .modal-bg {
-      position: fixed; inset: 0; background: rgba(17,17,17,0.72);
+      position: fixed; inset: 0; background: rgba(12, 11, 10, 0.78);
       display: none; align-items: center; justify-content: center; padding: 20px; z-index: 60;
     }
     .modal-bg.open { display: flex; }
     .modal {
-      background: var(--card); border: 2px solid var(--ink);
-      box-shadow: 10px 10px 0px var(--red);
+      background: var(--paper); color: var(--ink-dark);
+      box-shadow: 10px 10px 0px rgba(0, 0, 0, 0.65);
+      border-top: 4px solid var(--red);
       max-width: 560px; width: 100%; padding: 24px;
     }
-    .modal h3 { margin: 0 0 10px; font-size: 24px; font-weight: 900; letter-spacing: -0.02em; }
+    .modal h3 { margin: 0 0 8px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
 
     /* TOAST */
     .toast {
       position: fixed; top: 70px; right: 20px; z-index: 70;
-      background: var(--ink); color: var(--paper);
-      border: 2px solid var(--red); box-shadow: 5px 5px 0px var(--red);
-      padding: 11px 16px; font-size: 12px; font-weight: 700;
+      background: var(--paper); color: var(--ink-dark);
+      border-left: 4px solid var(--red);
+      box-shadow: 6px 6px 0px rgba(0,0,0,0.6);
+      padding: 11px 16px; font-size: 11.5px; font-weight: 700;
       opacity: 0; pointer-events: none; transform: translateY(-8px); transition: all 0.18s ease;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    @media (max-width: 640px) {
-      .brand-sub, .barcode { display: none; }
+    @media (max-width: 720px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .brand-sub { display: none; }
       .grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -300,9 +310,9 @@
 
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="#all" class="brand" onclick="setFilter('all')">
-        <span class="mono brand-mark">ИИЧНИЦА · 2026</span>
-        <span class="mono brand-sub">ЖУРНАЛ ПРАКТИКА // 10 ВЫПУСКОВ</span>
+      <a href="#all" class="brand mono" onclick="setFilter('all')">
+        <span><span class="dot"></span>ИИЧНИЦА</span>
+        <span class="brand-sub">· ТИХИЙ КАБИНЕТ · 10 ВЫПУСКОВ</span>
       </a>
       <div class="top-actions">
         <button class="btn btn-sm" onclick="openAddModal()">+ Свой промпт</button>
@@ -314,36 +324,22 @@
   <main class="container">
     <section class="hero">
       <div class="hero-meta mono">
-        <span><span class="dot-accent"></span>СТАРТОВЫЙ ИИ-ПАК · 10 ВЫПУСКОВ КАРУСЕЛЕЙ</span>
-        <span class="barcode" aria-hidden="true">
-          <svg width="86" height="22" viewBox="0 0 86 22" fill="none">
-            <rect x="0" y="0" width="3" height="22" fill="#111111"/>
-            <rect x="6" y="0" width="1.5" height="22" fill="#111111"/>
-            <rect x="10" y="0" width="4" height="22" fill="#111111"/>
-            <rect x="17" y="0" width="2" height="22" fill="#111111"/>
-            <rect x="22" y="0" width="1.5" height="22" fill="#111111"/>
-            <rect x="27" y="0" width="5" height="22" fill="#111111"/>
-            <rect x="35" y="0" width="2" height="22" fill="#111111"/>
-            <rect x="40" y="0" width="3" height="22" fill="#111111"/>
-            <rect x="46" y="0" width="1.5" height="22" fill="#111111"/>
-            <rect x="51" y="0" width="4" height="22" fill="#111111"/>
-            <rect x="58" y="0" width="2" height="22" fill="#111111"/>
-            <rect x="63" y="0" width="4.5" height="22" fill="#111111"/>
-            <rect x="71" y="0" width="1.5" height="22" fill="#111111"/>
-            <rect x="76" y="0" width="3" height="22" fill="#111111"/>
-            <rect x="82" y="0" width="4" height="22" fill="#111111"/>
-          </svg>
-          <span>№ 001–011</span>
-        </span>
+        <span><span class="dot"></span>№ 001–011 · ЖУРНАЛ ПРАКТИКА · ИИ БЕЗ ЗАНУДСТВА</span>
+        <span>01 / 10</span>
       </div>
 
-      <h1 class="display">НЕ 50 ИИ.<br><span class="accent-red">А СИСТЕМА.</span></h1>
-      <p class="hero-lead">
-        Все 10 выпусков из каруселей в одном рабочем окне: анти-подхалим, «Начальник штаба», конструктор ТЗ в 4 строки, кино-свет в Kling и открытая смета блога. Копируй в 1 клик, собирай связки и добавляй свои команды.
-      </p>
+      <div class="hero-grid">
+        <div>
+          <div class="mono kicker">СТАРТОВЫЙ ИИ-ПАК · 2026</div>
+          <h1 class="display">НЕ 50 ИИ.<br><span class="accent">А СИСТЕМА.</span></h1>
+        </div>
+        <p class="hero-lead">
+          Все 10 выпусков из каруселей в одном рабочем окне: анти-подхалим, «Начальник штаба», конструктор ТЗ в 4 строки, кино-свет в Kling и открытая смета блога. Копируй в 1 клик, собирай связки и добавляй свои команды.
+        </p>
+      </div>
 
       <div id="deepBanner" class="deep-banner">
-        <div id="deepBannerText" class="mono" style="font-size:12px;">ОТКРЫТ ВЫПУСК ПО КОДОВОМУ СЛОВУ.</div>
+        <div id="deepBannerText" class="mono" style="font-size:11.5px;">ОТКРЫТ ВЫПУСК ПО КОДОВОМУ СЛОВУ.</div>
         <button class="btn btn-red btn-sm" onclick="setFilter('all')">Показать все 10 выпусков</button>
       </div>
     </section>
@@ -360,10 +356,10 @@
     <section id="cardsGrid" class="grid"></section>
 
     <!-- INTERACTIVE 4-LINE TZ CONSTRUCTOR -->
-    <section id="tz-builder" class="section-box">
-      <div class="mono section-kicker"><span class="dot-accent"></span>ВЫПУСК № 003 · ИНТЕРАКТИВНЫЙ КОНСТРУКТОР</div>
-      <h2>ТЗ В 4 СТРОКИ ВМЕСТО «СДЕЛАЙ КРАСИВО»</h2>
-      <p class="card-desc">Заполни 4 поля — получишь готовое ТЗ для Claude или ChatGPT с копированием в 1 клик.</p>
+    <section id="tz-builder" class="section-paper">
+      <div class="mono" style="font-size:11px; font-weight:700; color:var(--red); margin-bottom:8px;">ВЫПУСК № 003 · ИНТЕРАКТИВНЫЙ КОНСТРУКТОР</div>
+      <h2>ТЗ в 4 строки вместо «сделай красиво»</h2>
+      <p class="card-desc">Заполни 4 поля и скопируй готовый запрос для Claude или ChatGPT в 1 клик.</p>
       <div class="builder-grid">
         <div class="field">
           <label class="mono">01 / Кто ты и в какой нише</label>
@@ -385,15 +381,15 @@
       <div id="tzPreview" class="prompt-box"></div>
       <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
         <button class="btn btn-red" onclick="copyText(document.getElementById('tzPreview').innerText)">Скопировать готовое ТЗ</button>
-        <button class="btn" onclick="resetTz()">Очистить поля</button>
+        <button class="btn btn-ghost-card" onclick="resetTz()">Очистить поля</button>
       </div>
     </section>
 
     <!-- OPEN SMETA TABLE -->
-    <section id="smeta-section" class="section-box">
-      <div class="mono section-kicker"><span class="dot-accent"></span>ВЫПУСК № 008 · ОТКРЫТАЯ СМЕТА БЛОГА</div>
-      <h2>СТЕК · ЦЕНА · ВЕРДИКТ ПРАКТИКА</h2>
-      <p class="card-desc">Веду блог как коммерческий объект: только инструменты, которые реально окупают время.</p>
+    <section id="smeta-section" class="section-dark">
+      <div class="mono kicker">ВЫПУСК № 008 · ОТКРЫТАЯ СМЕТА БЛОГА</div>
+      <h2>Стек · Цена · Вердикт практика</h2>
+      <p style="margin:0; font-size:14px; color:var(--muted-light);">Веду блог как коммерческий объект: только инструменты, которые реально окупают время.</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -434,33 +430,49 @@
       </div>
     </section>
 
-    <!-- DARK POSTER CLUB CTA -->
+    <!-- CLUB CTA -->
     <section id="club-section" class="club-box">
       <div>
-        <div class="mono poster-tag">ЗАКРЫТЫЙ TELEGRAM-КЛУБ · 2026</div>
-        <h2 class="display">ЭТО 1 ЯЙЦО.<br><span class="inv">ВСЯ ИИЧНИЦА В КЛУБЕ.</span></h2>
-        <p style="margin-top:14px;">
+        <div class="mono kicker" style="margin-bottom:8px;">ЗАКРЫТЫЙ TELEGRAM-КЛУБ · 2026</div>
+        <h2 class="display">ЭТО 1 ЯЙЦО.<br><span style="color:var(--red-bright);">ВСЯ ИИЧНИЦА В КЛУБЕ.</span></h2>
+        <p>
           1 рабочая связка в неделю без воды и курсов на 80 уроков: полная версия «Начальника штаба», разбор кино-света, адаптированные западные связки и чат практиков.
         </p>
       </div>
       <div style="display:flex; flex-direction:column; gap:10px;">
-        <button class="btn btn-red" onclick="copyText('КЛУБ'); showToast('Слово КЛУБ скопировано — отправь его в Директ!')">ЗАЙТИ В КЛУБ «ИИЧНИЦА»</button>
-        <span class="mono" style="font-size:10px; color:rgba(236,233,226,0.65); text-align:center;">КОДОВОЕ СЛОВО В ДИРЕКТ: КЛУБ</span>
+        <button class="btn btn-red" style="padding:12px 18px;" onclick="copyText('КЛУБ'); showToast('Слово КЛУБ скопировано — отправь его в Директ!')">ЗАЙТИ В КЛУБ «ИИЧНИЦА»</button>
+        <span class="mono" style="font-size:10px; color:var(--muted-light); text-align:center;">КОДОВОЕ СЛОВО В ДИРЕКТ: КЛУБ</span>
       </div>
     </section>
 
     <footer class="footer-stamp mono">
-      <span>ЖУРНАЛ ПРАКТИКА · NOTHING HERE IS REAL. КРОМЕ РЕЗУЛЬТАТА.</span>
-      <span>ИИЧНИЦА // 2026</span>
+      <span>№ 001–011 · ТИХИЙ КАБИНЕТ · NOTHING HERE IS REAL. КРОМЕ РЕЗУЛЬТАТА.</span>
+      <svg width="86" height="20" viewBox="0 0 86 20" fill="none" aria-hidden="true">
+        <rect x="0" y="0" width="3" height="20" fill="#ECE9E2"/>
+        <rect x="6" y="0" width="1.5" height="20" fill="#ECE9E2"/>
+        <rect x="10" y="0" width="4" height="20" fill="#ECE9E2"/>
+        <rect x="17" y="0" width="2" height="20" fill="#ECE9E2"/>
+        <rect x="22" y="0" width="1.5" height="20" fill="#ECE9E2"/>
+        <rect x="27" y="0" width="5" height="20" fill="#ECE9E2"/>
+        <rect x="35" y="0" width="2" height="20" fill="#ECE9E2"/>
+        <rect x="40" y="0" width="3" height="20" fill="#ECE9E2"/>
+        <rect x="46" y="0" width="1.5" height="20" fill="#ECE9E2"/>
+        <rect x="51" y="0" width="4" height="20" fill="#ECE9E2"/>
+        <rect x="58" y="0" width="2" height="20" fill="#ECE9E2"/>
+        <rect x="63" y="0" width="4.5" height="20" fill="#ECE9E2"/>
+        <rect x="71" y="0" width="1.5" height="20" fill="#ECE9E2"/>
+        <rect x="76" y="0" width="3" height="20" fill="#ECE9E2"/>
+        <rect x="82" y="0" width="4" height="20" fill="#ECE9E2"/>
+      </svg>
     </footer>
   </main>
 
   <!-- STICKY COMBO BAR -->
   <div id="comboBar" class="combo-bar">
     <div class="combo-inner">
-      <div class="mono" style="font-size:12px;">
-        <span style="color:var(--red-dark); font-weight:800;">СВЯЗКА: <span id="comboCount">0</span> ШТ.</span>
-        <span style="color:rgba(236,233,226,0.75); margin-left:10px;">ОБЪЕДИНЯЮТСЯ В ОДИН ЗАПРОС</span>
+      <div class="mono" style="font-size:11.5px;">
+        <span style="color:var(--red-bright); font-weight:800;">СВЯЗКА: <span id="comboCount">0</span> ШТ.</span>
+        <span style="color:var(--muted-light); margin-left:10px;">ОБЪЕДИНЯЮТСЯ В ОДИН ЗАПРОС</span>
       </div>
       <div style="display:flex; gap:8px;">
         <button class="btn btn-red btn-sm" onclick="copyCombo()">Скопировать связку</button>
@@ -472,9 +484,9 @@
   <!-- ADD CUSTOM PROMPT MODAL -->
   <div id="addModal" class="modal-bg" onclick="if(event.target===this) closeAddModal()">
     <div class="modal">
-      <div class="mono section-kicker"><span class="dot-accent"></span>ЛИЧНАЯ БАЗА</div>
-      <h3>ДОБАВИТЬ СВОЙ ПРОМПТ</h3>
-      <p class="card-desc" style="margin-bottom:14px;">Сохраняется локально в браузере — твои команды всегда под рукой.</p>
+      <div class="mono" style="font-size:11px; font-weight:700; color:var(--red); margin-bottom:6px;">ЛИЧНАЯ БАЗА</div>
+      <h3>Добавить свой промпт</h3>
+      <p class="card-desc" style="margin-bottom:14px;">Сохраняется локально в твоём браузере — любимые команды всегда под рукой.</p>
       <div class="field" style="margin-bottom:10px;">
         <label class="mono">Название</label>
         <input id="customTitle" placeholder="Например: Разбор коммерческого предложения" />
@@ -488,7 +500,7 @@
         <textarea id="customPrompt" rows="4" placeholder="Вставь сюда рабочий текст промпта..."></textarea>
       </div>
       <div style="display:flex; gap:10px; justify-content:flex-end;">
-        <button class="btn btn-sm" onclick="closeAddModal()">Отмена</button>
+        <button class="btn btn-ghost-card btn-sm" onclick="closeAddModal()">Отмена</button>
         <button class="btn btn-red btn-sm" onclick="saveCustomPrompt()">Сохранить</button>
       </div>
     </div>
@@ -696,7 +708,7 @@
       });
       const grid = document.getElementById("cardsGrid");
       if (!list.length) {
-        grid.innerHTML = `<div class="section-box" style="grid-column:1/-1;text-align:center;">Ничего не найдено. Нажми «Все 10 выпусков» или добавь свой промпт сверху.</div>`;
+        grid.innerHTML = `<div class="section-dark" style="grid-column:1/-1;text-align:center;">Ничего не найдено. Нажми «Все 10 выпусков» или добавь свой промпт сверху.</div>`;
         return;
       }
       grid.innerHTML = list.map(item => {
@@ -712,11 +724,11 @@
             <p class="card-desc">${item.desc}</p>
             <div class="prompt-box">${safePrompt}</div>
             <div class="card-actions">
-              <button class="btn btn-dark btn-sm" onclick="copyById('${item.id}')">Копировать</button>
-              <button class="btn btn-sm ${inCombo ? 'btn-added' : ''}" onclick="toggleCombo('${item.id}')">
+              <button class="btn btn-dark-card btn-sm" onclick="copyById('${item.id}')">Копировать</button>
+              <button class="btn btn-sm ${inCombo ? 'btn-added-card' : 'btn-ghost-card'}" onclick="toggleCombo('${item.id}')">
                 ${inCombo ? '✓ В связке' : '+ В связку'}
               </button>
-              ${item.pack === 'custom' ? `<button class="btn btn-sm" onclick="deleteCustom('${item.id}')">Удалить</button>` : ''}
+              ${item.pack === 'custom' ? `<button class="btn btn-ghost-card btn-sm" onclick="deleteCustom('${item.id}')">Удалить</button>` : ''}
             </div>
           </article>
         `;
