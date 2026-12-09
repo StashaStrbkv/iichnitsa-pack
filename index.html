@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ИИЧНИЦА · Интерактивный ИИ-пак (10 выпусков)</title>
+  <meta name="description" content="Интерактивная база промптов, ИИ-агентов, кино-света и открытая смета блога от клуба ИИчница. Поиск, конструктор связок, личные заметки и копирование в 1 клик." />
+  <style>
+    :root {
+      --bg: #F4EFE6;
+      --bg-card: #FAF7F2;
+      --bg-soft: #EAE2D4;
+      --ink: #171412;
+      --ink-soft: #4F4840;
+      --espresso: #1A1512;
+      --gold: #A98242;
+      --gold-light: #D5B885;
+      --gold-bg: rgba(169, 130, 66, 0.11);
+      --border: rgba(23, 20, 18, 0.13);
+      --border-strong: rgba(23, 20, 18, 0.24);
+      --ok: #2D6A4F;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+    body { padding-bottom: 110px; }
+    button, input, textarea, select { font-family: inherit; }
+
+    .serif { font-family: Georgia, "Times New Roman", serif; }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* TOPBAR */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(244, 239, 230, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 13px 0;
+    }
+    .brand {
+      display: inline-flex; align-items: baseline; gap: 10px;
+      text-decoration: none; color: var(--ink);
+    }
+    .brand-title { font-size: 20px; font-weight: 700; letter-spacing: 0.04em; }
+    .brand-pill {
+      font-size: 10px; padding: 3px 8px; border-radius: 99px;
+      background: var(--espresso); color: var(--gold-light);
+    }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      cursor: pointer; border: 1px solid var(--border-strong);
+      background: var(--bg-card); color: var(--ink); text-decoration: none;
+      transition: all 0.16s ease;
+    }
+    .btn:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .btn-dark {
+      background: var(--espresso); color: var(--bg); border-color: var(--espresso);
+    }
+    .btn-dark:hover { background: #2A221D; }
+    .btn-gold {
+      background: var(--gold); color: #FFFDF9; border-color: var(--gold);
+    }
+    .btn-gold:hover { background: #936F34; }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+
+    /* HERO */
+    .hero {
+      padding: 42px 0 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-kicker {
+      font-size: 11px; color: var(--gold); margin-bottom: 10px; font-weight: 700;
+    }
+    .hero h1 {
+      margin: 0 0 12px; font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.08; font-weight: 400; color: var(--ink);
+    }
+    .hero h1 em { color: var(--gold); font-style: italic; }
+    .hero-sub {
+      max-width: 680px; margin: 0 0 22px; color: var(--ink-soft); font-size: 16px;
+    }
+    .deep-banner {
+      display: none; align-items: center; justify-content: space-between; gap: 12px;
+      flex-wrap: wrap; padding: 14px 18px; margin-bottom: 18px;
+      border-radius: var(--radius); background: var(--espresso); color: var(--bg);
+      border: 1px solid var(--gold);
+    }
+    .deep-banner.show { display: flex; }
+    .deep-banner strong { color: var(--gold-light); }
+
+    /* CONTROLS */
+    .controls {
+      padding: 20px 0 12px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .search-row {
+      display: flex; gap: 10px; flex-wrap: wrap;
+    }
+    .search-input {
+      flex: 1; min-width: 240px; padding: 12px 16px; border-radius: 11px;
+      border: 1px solid var(--border-strong); background: var(--bg-card);
+      font-size: 15px; color: var(--ink); outline: none;
+    }
+    .search-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-bg); }
+
+    .chips {
+      display: flex; gap: 7px; flex-wrap: wrap;
+    }
+    .chip {
+      padding: 7px 12px; border-radius: 99px; font-size: 12px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--bg-card); color: var(--ink-soft);
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .chip:hover { border-color: var(--gold); color: var(--ink); }
+    .chip.active {
+      background: var(--espresso); color: var(--gold-light); border-color: var(--espresso);
+    }
+
+    /* GRID & CARDS */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+      padding: 14px 0 30px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex; flex-direction: column; gap: 12px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 8px 24px rgba(23, 20, 18, 0.06);
+    }
+    .card-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .card-issue { font-size: 11px; color: var(--gold); font-weight: 700; }
+    .card-tool {
+      font-size: 11px; padding: 3px 8px; border-radius: 6px;
+      background: var(--bg-soft); color: var(--ink-soft); font-weight: 600;
+    }
+    .card h3 {
+      margin: 0; font-size: 19px; line-height: 1.25; font-weight: 600;
+    }
+    .card-desc { margin: 0; font-size: 13.5px; color: var(--ink-soft); }
+    .prompt-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: 9px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      color: var(--ink);
+      white-space: pre-wrap;
+      line-height: 1.5;
+    }
+    .card-actions {
+      margin-top: auto; padding-top: 6px;
+      display: flex; gap: 8px; flex-wrap: wrap;
+    }
+    .btn-added {
+      background: var(--gold-bg); border-color: var(--gold); color: var(--espresso);
+    }
+
+    /* SMETA TABLE SECTION */
+    .section-box {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; margin: 10px 0 28px;
+    }
+    .section-box h2 { margin: 0 0 8px; font-size: 24px; font-weight: 400; }
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); }
+    th { font-size: 11px; color: var(--ink-soft); }
+    .verdict-ok { color: var(--ok); font-weight: 600; }
+
+    /* INTERACTIVE TZ BUILDER */
+    .builder-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px; margin: 14px 0;
+    }
+    .field label {
+      display: block; font-size: 11px; font-weight: 700; color: var(--ink-soft); margin-bottom: 5px;
+    }
+    .field input, .field textarea {
+      width: 100%; padding: 10px 12px; border-radius: 9px;
+      border: 1px solid var(--border-strong); background: var(--bg);
+      font-size: 14px; color: var(--ink); outline: none;
+    }
+    .field input:focus, .field textarea:focus { border-color: var(--gold); }
+
+    /* CLUB BANNER */
+    .club-box {
+      background: var(--espresso); color: var(--bg);
+      border: 1px solid var(--gold); border-radius: 18px;
+      padding: 32px 26px; margin-top: 24px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .club-box h2 { margin: 0 0 8px; font-size: 28px; font-weight: 400; }
+    .club-box h2 em { color: var(--gold-light); }
+    .club-box p { margin: 0; color: #C9BFB1; max-width: 560px; font-size: 15px; }
+
+    /* STICKY COMBO BAR */
+    .combo-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      background: var(--espresso); color: var(--bg);
+      border-top: 1px solid var(--gold);
+      transform: translateY(110%); transition: transform 0.22s ease;
+    }
+    .combo-bar.open { transform: translateY(0); }
+    .combo-inner {
+      max-width: 1120px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+
+    /* MODAL */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(23,20,18,0.6);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 60;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--bg-card); border: 1px solid var(--gold); border-radius: 16px;
+      max-width: 560px; width: 100%; padding: 24px;
+    }
+    .modal h3 { margin: 0 0 12px; font-size: 22px; font-weight: 400; }
+
+    /* TOAST */
+    .toast {
+      position: fixed; top: 72px; right: 20px; z-index: 70;
+      background: var(--espresso); color: var(--gold-light);
+      border: 1px solid var(--gold); padding: 11px 16px; border-radius: 10px;
+      font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none;
+      transform: translateY(-8px); transition: all 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 640px) {
+      .brand-pill { display: none; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#all" class="brand" onclick="setFilter('all')">
+        <span class="serif brand-title">ИИЧНИЦА</span>
+        <span class="mono brand-pill">Журнал практика · 10 выпусков</span>
+      </a>
+      <div class="top-actions">
+        <button class="btn btn-sm" onclick="openAddModal()">+ Свой промпт</button>
+        <a href="#club-section" class="btn btn-dark btn-sm">Клуб «ИИчница»</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="mono hero-kicker">ИНТЕРАКТИВНЫЙ СТАРТОВЫЙ ИИ-ПАК · 2026</div>
+      <h1 class="serif">Рабочие промпты, схемы и <em>открытая смета</em> без занудства.</h1>
+      <p class="hero-sub">
+        Здесь собраны все 10 выпусков из каруселей: от анти-подхалима и «Начальника штаба» до кино-света в Kling и живого конструктора ТЗ. Копируй в 1 клик, собирай свои связки и добавляй личные промпты.
+      </p>
+
+      <div id="deepBanner" class="deep-banner">
+        <div id="deepBannerText">Открыт выпуск по кодовому слову.</div>
+        <button class="btn btn-gold btn-sm" onclick="setFilter('all')">Показать все 10 выпусков</button>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="search-row">
+        <input id="searchInput" class="search-input" type="search" placeholder="Поиск по промптам, задачам или инструментам (Claude, ChatGPT, Kling, ТЗ...)" oninput="renderCards()" />
+        <button class="btn" onclick="scrollToEl('tz-builder')">Конструктор ТЗ</button>
+        <button class="btn" onclick="scrollToEl('smeta-section')">Смета блога</button>
+      </div>
+      <div id="chips" class="chips"></div>
+    </section>
+
+    <section id="cardsGrid" class="grid"></section>
+
+    <!-- INTERACTIVE 4-LINE TZ CONSTRUCTOR -->
+    <section id="tz-builder" class="section-box">
+      <div class="mono hero-kicker">ИНТЕРАКТИВНЫЙ КОНСТРУКТОР · ВЫПУСК № 003 (ТЗ)</div>
+      <h2 class="serif">Собери идеальное ТЗ для Claude или ChatGPT за 30 секунд</h2>
+      <p class="card-desc">Заполни 4 поля вместо «сделай красиво» и скопируй готовый промпт в 1 клик.</p>
+      <div class="builder-grid">
+        <div class="field">
+          <label class="mono">1. Кто ты и в какой нише</label>
+          <input id="tzRole" placeholder="Например: владелец кофейни в центре Москвы" oninput="updateTzPreview()" />
+        </div>
+        <div class="field">
+          <label class="mono">2. Что нужно на выходе</label>
+          <input id="tzGoal" placeholder="Например: короткий пост для Instagram на 600 знаков" oninput="updateTzPreview()" />
+        </div>
+        <div class="field">
+          <label class="mono">3. Для кого это</label>
+          <input id="tzAudience" placeholder="Например: офисные сотрудники 25-40 лет утром" oninput="updateTzPreview()" />
+        </div>
+        <div class="field">
+          <label class="mono">4. 1 пример или тон</label>
+          <input id="tzStyle" placeholder="Например: живой разговорный стиль, без штампов" oninput="updateTzPreview()" />
+        </div>
+      </div>
+      <div id="tzPreview" class="prompt-box"></div>
+      <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-dark" onclick="copyText(document.getElementById('tzPreview').innerText)">Скопировать готовое ТЗ</button>
+        <button class="btn" onclick="resetTz()">Очистить поля</button>
+      </div>
+    </section>
+
+    <!-- OPEN SMETA TABLE -->
+    <section id="smeta-section" class="section-box">
+      <div class="mono hero-kicker">ОТКРЫТАЯ СМЕТА БЛОГА · ВЫПУСК № 008 (СМЕТА)</div>
+      <h2 class="serif">Реальный стек: инструмент, цена и честный вердикт</h2>
+      <p class="card-desc">Веду блог как коммерческий объект: только то, что реально окупает время.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="mono">Инструмент</th>
+              <th class="mono">Роль в системе</th>
+              <th class="mono">Цена / мес</th>
+              <th class="mono">Вердикт практика</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Claude</strong></td>
+              <td>Тексты, сценарии, проект «Начальник штаба»</td>
+              <td>~$20</td>
+              <td class="verdict-ok">Окупился в 10x. Лучший живой русский язык.</td>
+            </tr>
+            <tr>
+              <td><strong>ChatGPT</strong></td>
+              <td>Код, таблицы, автоматизация, черновая рутина</td>
+              <td>~$20</td>
+              <td class="verdict-ok">Рабочая лошадка для структуры и скриптов.</td>
+            </tr>
+            <tr>
+              <td><strong>Gemini + Kling</strong></td>
+              <td>Визуал, киношный аватар, обложки и разведка</td>
+              <td>~$20-30</td>
+              <td class="verdict-ok">Даёт картинку уровня кино без студии.</td>
+            </tr>
+            <tr>
+              <td><strong>GitHub Pages</strong></td>
+              <td>Хостинг интерактивных лид-магнитов (как эта страница)</td>
+              <td>0 ₽</td>
+              <td class="verdict-ok">Бесплатно, быстро, открывается с любого телефона.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CLUB CTA -->
+    <section id="club-section" class="club-box">
+      <div>
+        <div class="mono" style="color:var(--gold-light); font-size:11px; margin-bottom:8px;">ЗАКРЫТЫЙ TELEGRAM-КЛУБ</div>
+        <h2 class="serif">Это 1 яйцо. <em>Вся ИИчница в клубе.</em></h2>
+        <p>
+          Каждую неделю разбираем 1 проверенную связку из США и личной практики: готовые ИИ-агенты, полная версия «Начальника штаба», промпты кино-света и закрытый чат предпринимателей.
+        </p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button class="btn btn-gold" onclick="copyText('КЛУБ'); showToast('Слово КЛУБ скопировано — отправь его в Директ или Telegram!')">Хочу в клуб «ИИчница»</button>
+        <span style="font-size:12px; color:#A89B8C; text-align:center;">Отправь слово «КЛУБ» в Директ Instagram</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- STICKY COMBO BAR -->
+  <div id="comboBar" class="combo-bar">
+    <div class="combo-inner">
+      <div>
+        <strong style="color:var(--gold-light);">Связка промптов: <span id="comboCount">0</span> шт.</strong>
+        <span style="font-size:13px; color:#C9BFB1; margin-left:8px;">Соберутся в один готовый запрос для Claude / ChatGPT</span>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-gold btn-sm" onclick="copyCombo()">Скопировать всю связку</button>
+        <button class="btn btn-sm" onclick="clearCombo()">Очистить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD CUSTOM PROMPT MODAL -->
+  <div id="addModal" class="modal-bg" onclick="if(event.target===this) closeAddModal()">
+    <div class="modal">
+      <h3 class="serif">Добавить свой промпт в базу</h3>
+      <p class="card-desc" style="margin-bottom:14px;">Сохранится локально в твоём браузере — удобно держать любимые команды в одном месте.</p>
+      <div class="field" style="margin-bottom:10px;">
+        <label class="mono">Название</label>
+        <input id="customTitle" placeholder="Например: Разбор коммерческого предложения" />
+      </div>
+      <div class="field" style="margin-bottom:10px;">
+        <label class="mono">Инструмент</label>
+        <input id="customTool" placeholder="Claude / ChatGPT / Kling" value="Claude / ChatGPT" />
+      </div>
+      <div class="field" style="margin-bottom:16px;">
+        <label class="mono">Текст промпта</label>
+        <textarea id="customPrompt" rows="4" placeholder="Вставь сюда рабочий текст промпта..."></textarea>
+      </div>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button class="btn" onclick="closeAddModal()">Отмена</button>
+        <button class="btn btn-dark" onclick="saveCustomPrompt()">Сохранить в мою базу</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Скопировано в буфер</div>
+
+  <script>
+    const PACKS = [
+      { id: "all", label: "Все 10 выпусков", code: "ALL" },
+      { id: "kritik", label: "№001 КРИТИК", code: "КРИТИК" },
+      { id: "shtab", label: "№002 ШТАБ", code: "ШТАБ" },
+      { id: "tz", label: "№003 ТЗ", code: "ТЗ" },
+      { id: "sistema", label: "№005 СИСТЕМА", code: "СИСТЕМА" },
+      { id: "cifra", label: "№006 ЦИФРА", code: "ЦИФРА" },
+      { id: "kino", label: "№007 КИНО", code: "КИНО" },
+      { id: "smeta", label: "№008 СМЕТА", code: "СМЕТА" },
+      { id: "klub", label: "№009 КЛУБ", code: "КЛУБ" },
+      { id: "trio", label: "№010 ТРИО", code: "ТРИО" },
+      { id: "start", label: "№011 СТАРТ", code: "СТАРТ" },
+      { id: "custom", label: "Мои промпты", code: "МОИ" }
+    ];
+
+    const BASE_ITEMS = [
+      {
+        id: "p1_1", pack: "kritik", issue: "№ 001 · КРИТИК", tool: "ChatGPT / Claude",
+        title: "Анти-подхалим (выключаем режим «да-да»)",
+        desc: "Вставь в начало любого чата, чтобы нейросеть перестала льстить и начала реально проверять идею.",
+        prompt: "Не соглашайся со мной по умолчанию. Разнеси эту идею как жёсткий, но конструктивный партнёр: найди 3 слабых места, где я потеряю время или деньги, и если не знаешь точно, так и скажи."
+      },
+      {
+        id: "p1_2", pack: "kritik", issue: "№ 001 · КРИТИК", tool: "Claude / ChatGPT",
+        title: "Режим независимого совета директоров",
+        desc: "Проверка решения сразу с 3 ролей: финансист, скептичный клиент и практик.",
+        prompt: "Оцени моё решение с трёх позиций: 1) Финансист (где кассовый разрыв и лишние расходы), 2) Скептичный клиент (почему я это НЕ куплю), 3) Практик (что сломается в первый месяц). Коротко, по пунктам, без лести."
+      },
+      {
+        id: "p2_1", pack: "shtab", issue: "№ 002 · ШТАБ", tool: "Claude Projects / GPT",
+        title: "Утренний якорь «Начальника штаба»",
+        desc: "Запуск дня за 10 секунд с учётом твоего реального заряда от 1 до 10.",
+        prompt: "Мой заряд сегодня [6/10]. Вот мой список задач на сегодня: [вставь список]. Выбери 1 главное дело, которое даст максимальный результат, 2 второстепенных, а остальное спокойно разложи по дням недели. Убери всё, что можно не делать."
+      },
+      {
+        id: "p2_2", pack: "shtab", issue: "№ 002 · ШТАБ", tool: "Claude Projects",
+        title: "Каркас из 3 файлов памяти (для Projects)",
+        desc: "Загрузи 3 коротких файла в проект один раз, чтобы больше никогда не объяснять контекст с нуля.",
+        prompt: "Создай со мной 3 коротких файла памяти для проекта: 1) КТО Я (ниша, опыт, цели на 90 дней), 2) МОИ ПРАВИЛА (что для меня важно, что под запретом), 3) МОЙ СТИЛЬ (тон голоса, 3 примера моих текстов). Задай мне 7 вопросов, чтобы заполнить их за 5 минут."
+      },
+      {
+        id: "p3_1", pack: "tz", issue: "№ 003 · ТЗ", tool: "Claude / ChatGPT",
+        title: "Шаблон ТЗ в 4 строки (вместо «сделай красиво»)",
+        desc: "Добавляй перед любым рабочим запросом — разница видна с первого ответа.",
+        prompt: "1. Кто я: [ниша и роль].\n2. Что нужно на выходе: [формат, объём, цель].\n3. Для кого это: [целевая аудитория и её боль].\n4. Ориентир по стилю: [1 живой пример или запрет на штампы].\nЗадача: [опиши задачу]."
+      },
+      {
+        id: "p3_2", pack: "tz", issue: "№ 003 · ТЗ", tool: "Claude / ChatGPT",
+        title: "Промпт «5 уточняющих вопросов»",
+        desc: "Если лень расписывать ТЗ — пусть нейросеть сама вытащит из тебя нужные детали.",
+        prompt: "Не отвечай сразу. Сначала задай мне 5 самых важных уточняющих вопросов, ответы на которые сделают результат в 10 раз точнее. После моих ответов выдай финальный вариант."
+      },
+      {
+        id: "p5_1", pack: "sistema", issue: "№ 005 · СИСТЕМА", tool: "Claude / ChatGPT",
+        title: "Ревизия «кладбища сохранёнок» за 10 минут",
+        desc: "Превращает накопленные закладки и идеи в 1 конкретный шаг на этой неделе.",
+        prompt: "Вот список моих сохранённых идей и инструментов: [вставь список]. Выбери 1 инструмент, который сэкономит мне больше всего времени уже на этой неделе, и распиши внедрение на 20 минут. Остальное отправь в архив."
+      },
+      {
+        id: "p6_1", pack: "cifra", issue: "№ 006 · ЦИФРА", tool: "ChatGPT / Claude",
+        title: "Страховка от выдуманных цифр и ссылок",
+        desc: "Выключает фантазию ИИ перед отчётами, сметами и презентациями клиентам.",
+        prompt: "Если не знаешь точную цифру или источник, прямо так и напиши: «нет точных данных». Не выдумывай исследования. К каждой цифре укажи источник и уровень уверенности в процентах."
+      },
+      {
+        id: "p6_2", pack: "cifra", issue: "№ 006 · ЦИФРА", tool: "ChatGPT / Claude",
+        title: "Проверка чужого расчёта или сметы",
+        desc: "Находит скрытые допущения, завышения и логические дыры в цифрах.",
+        prompt: "Проверь этот расчёт/смету как въедливый технадзор: где цифры не бьются, какие скрытые расходы забыли включить и какие 3 вопроса я обязан задать подрядчику до подписания."
+      },
+      {
+        id: "p7_1", pack: "kino", issue: "№ 007 · КИНО", tool: "Kling AI / Gemini",
+        title: "Промпт света Old Money Cinema (убираем «пластик»)",
+        desc: "Готовая световая формула: 1 тёплая лампа сбоку + тень + 35mm + плёночное зерно.",
+        prompt: "Cinematic 35mm film still, f/1.8 shallow depth of field, moody dark luxury study interior, single warm tungsten practical lamp from the side creating natural half-face shadow (chiaroscuro), subtle cool rim light on hair, natural skin texture with visible pores, fine 35mm Kodak film grain, zero plastic sheen, A24 documentary color grade."
+      },
+      {
+        id: "p7_2", pack: "kino", issue: "№ 007 · КИНО", tool: "Kling AI",
+        title: "Настройка движения камеры для живого аватара",
+        desc: "Делает кадр живым без дёрганых нейросетевых артефактов.",
+        prompt: "Subtle natural breathing and calm confident hand gestures, slight slow push-in on 35mm lens, steady eye contact with camera, natural micro-expressions, realistic cloth movement, 24fps cinematic motion."
+      },
+      {
+        id: "p8_1", pack: "smeta", issue: "№ 008 · СМЕТА", tool: "Claude / Google Sheets",
+        title: "Еженедельный разбор сметы ИИ-инструментов",
+        desc: "Помогает не платить за 10 лишних подписок и оставлять только то, что реально работает.",
+        prompt: "Вот список моих ИИ-подписок и сколько часов в неделю я в них провожу: [список]. Посчитай реальную стоимость часа, отметь дублирующие сервисы и скажи, какие подписки отменить прямо сегодня."
+      },
+      {
+        id: "p9_1", pack: "klub", issue: "№ 009 · КЛУБ", tool: "Claude / ChatGPT",
+        title: "Воскресный ритуал на 15 минут (52 связки за год)",
+        desc: "1 простая привычка вместо бесконечных курсов на 80 уроков.",
+        prompt: "На этой неделе больше всего времени и нервов у меня забрала задача: [опиши задачу]. Собери под неё 1 готовый рабочий промпт или мини-схему, чтобы с понедельника закрывать её в 3 раза быстрее."
+      },
+      {
+        id: "p10_1", pack: "trio", issue: "№ 010 · ТРИО", tool: "Claude + GPT + Gemini",
+        title: "Матрица Трио: какую нейросеть открыть под задачу",
+        desc: "Шпаргалка на каждый день: больше никакого хаоса из 50 вкладок.",
+        prompt: "ПРАВИЛО ТРИО:\n• Тексты, сценарии, письма клиентам, смысл -> Claude.\n• Код, скрипты, таблицы, боты, расчёты -> ChatGPT.\n• Веб-разведка, фото, обложки, видео -> Gemini + Kling."
+      },
+      {
+        id: "p11_1", pack: "start", issue: "№ 011 · СТАРТ", tool: "Claude / ChatGPT",
+        title: "Формула первого запуска без строчки кода",
+        desc: "Начинай любой цифровой проект (бот, сайт, таблицу) с этих 3 фраз.",
+        prompt: "Я не программист. Мне нужно получить готовый результат: [опиши, что должно работать]. Объясни план в 3 простых шагах без жаргона и скажи, какую первую кнопку мне нажать прямо сейчас."
+      }
+    ];
+
+    let activePack = "all";
+    let comboIds = [];
+    let customItems = JSON.parse(localStorage.getItem("iichnitsa_custom_prompts") || "[]");
+
+    function allItems() {
+      return [...BASE_ITEMS, ...customItems];
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function copyText(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast("Скопировано — вставляй в Claude или ChatGPT");
+      }).catch(() => {
+        const ta = document.createElement("textarea");
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); document.body.removeChild(ta);
+        showToast("Скопировано в буфер");
+      });
+    }
+
+    function scrollToEl(id) {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function renderChips() {
+      const wrap = document.getElementById("chips");
+      wrap.innerHTML = PACKS.map(p => `
+        <button class="chip ${activePack === p.id ? 'active' : ''}" onclick="setFilter('${p.id}')">${p.label}</button>
+      `).join("");
+    }
+
+    function setFilter(packId) {
+      activePack = packId;
+      if (packId === "all") {
+        history.replaceState(null, "", "#all");
+        document.getElementById("deepBanner").classList.remove("show");
+      } else {
+        history.replaceState(null, "", "#" + packId);
+        const p = PACKS.find(x => x.id === packId);
+        if (p) {
+          document.getElementById("deepBannerText").innerHTML =
+            `Открыт раздел <strong>${p.label}</strong> — забирай промпты ниже или открой всю базу из 10 выпусков.`;
+          document.getElementById("deepBanner").classList.add("show");
+        }
+      }
+      renderChips();
+      renderCards();
+      if (packId === "smeta") scrollToEl("smeta-section");
+      if (packId === "tz") setTimeout(() => {}, 50);
+    }
+
+    function toggleCombo(id) {
+      if (comboIds.includes(id)) {
+        comboIds = comboIds.filter(x => x !== id);
+      } else {
+        comboIds.push(id);
+      }
+      document.getElementById("comboCount").textContent = comboIds.length;
+      document.getElementById("comboBar").classList.toggle("open", comboIds.length > 0);
+      renderCards();
+    }
+
+    function copyCombo() {
+      const items = allItems().filter(x => comboIds.includes(x.id));
+      const joined = items.map((x, i) => `### Шаг ${i+1}: ${x.title}\n${x.prompt}`).join("\n\n---\n\n");
+      copyText(joined);
+      showToast(`Связка из ${items.length} промптов скопирована!`);
+    }
+
+    function clearCombo() {
+      comboIds = [];
+      document.getElementById("comboBar").classList.remove("open");
+      renderCards();
+    }
+
+    function deleteCustom(id) {
+      customItems = customItems.filter(x => x.id !== id);
+      localStorage.setItem("iichnitsa_custom_prompts", JSON.stringify(customItems));
+      comboIds = comboIds.filter(x => x !== id);
+      renderCards();
+      showToast("Промпт удалён");
+    }
+
+    function renderCards() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const list = allItems().filter(item => {
+        const matchPack = activePack === "all" || item.pack === activePack;
+        const matchQ = !q || (item.title + " " + item.desc + " " + item.prompt + " " + item.tool + " " + item.issue).toLowerCase().includes(q);
+        return matchPack && matchQ;
+      });
+      const grid = document.getElementById("cardsGrid");
+      if (!list.length) {
+        grid.innerHTML = `<div class="section-box" style="grid-column:1/-1;text-align:center;">
+          Ничего не найдено. Нажми «Все 10 выпусков» или добавь свой промпт кнопкой сверху.
+        </div>`;
+        return;
+      }
+      grid.innerHTML = list.map(item => {
+        const inCombo = comboIds.includes(item.id);
+        const safePrompt = item.prompt.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        return `
+          <article class="card">
+            <div class="card-top">
+              <span class="mono card-issue">${item.issue}</span>
+              <span class="card-tool">${item.tool}</span>
+            </div>
+            <h3>${item.title}</h3>
+            <p class="card-desc">${item.desc}</p>
+            <div class="prompt-box">${safePrompt}</div>
+            <div class="card-actions">
+              <button class="btn btn-dark btn-sm" onclick="copyById('${item.id}')">Копировать</button>
+              <button class="btn btn-sm ${inCombo ? 'btn-added' : ''}" onclick="toggleCombo('${item.id}')">
+                ${inCombo ? '✓ В связке' : '+ В связку'}
+              </button>
+              ${item.pack === 'custom' ? `<button class="btn btn-sm" onclick="deleteCustom('${item.id}')">Удалить</button>` : ''}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function copyById(id) {
+      const item = allItems().find(x => x.id === id);
+      if (item) copyText(item.prompt);
+    }
+
+    function updateTzPreview() {
+      const r = document.getElementById("tzRole").value.trim() || "[кто ты и в какой нише]";
+      const g = document.getElementById("tzGoal").value.trim() || "[что именно нужно на выходе]";
+      const a = document.getElementById("tzAudience").value.trim() || "[для кого это]";
+      const s = document.getElementById("tzStyle").value.trim() || "[1 живой пример или стиль без воды]";
+      document.getElementById("tzPreview").textContent =
+        `1. Кто я: ${r}.\n2. Что нужно на выходе: ${g}.\n3. Для кого это: ${a}.\n4. Ориентир по стилю: ${s}.\n\nЕсли не хватает контекста, сначала задай 3 уточняющих вопроса. Без воды и общих фраз.`;
+    }
+
+    function resetTz() {
+      ["tzRole","tzGoal","tzAudience","tzStyle"].forEach(id => document.getElementById(id).value = "");
+      updateTzPreview();
+    }
+
+    function openAddModal() { document.getElementById("addModal").classList.add("open"); }
+    function closeAddModal() { document.getElementById("addModal").classList.remove("open"); }
+    function saveCustomPrompt() {
+      const title = document.getElementById("customTitle").value.trim();
+      const tool = document.getElementById("customTool").value.trim() || "Claude / ChatGPT";
+      const prompt = document.getElementById("customPrompt").value.trim();
+      if (!title || !prompt) { showToast("Заполни название и текст промпта"); return; }
+      customItems.unshift({
+        id: "cust_" + Date.now(),
+        pack: "custom",
+        issue: "МОЙ ПРОМПТ",
+        tool, title,
+        desc: "Сохранён локально в твоём браузере.",
+        prompt
+      });
+      localStorage.setItem("iichnitsa_custom_prompts", JSON.stringify(customItems));
+      document.getElementById("customTitle").value = "";
+      document.getElementById("customPrompt").value = "";
+      closeAddModal();
+      setFilter("custom");
+      showToast("Промпт добавлен в твою базу!");
+    }
+
+    // Init from URL hash (#kritik, #shtab, #tz, etc.)
+    const initHash = (location.hash || "").replace("#", "").toLowerCase();
+    if (PACKS.some(p => p.id === initHash)) activePack = initHash;
+    updateTzPreview();
+    setFilter(activePack);
+  </script>
+</body>
+</html>
