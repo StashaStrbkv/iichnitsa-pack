@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ТИХИЙ КАБИНЕТ · ИИШНИЦА // 10 ВЫПУСКОВ</title>
-  <meta name="description" content="Интерактивная база промптов, ИИ-агентов, кино-света и открытая смета блога от клуба ИИшница. Поиск, конструктор ТЗ, связки и копирование в 1 клик." />
+  <title>DENISIO · Первые 15 минут с нейросетью (Памятка новичка)</title>
+  <meta name="description" content="Бесплатная памятка новичка от @denisio_ai: формула сильного запроса из 4 частей, правила безопасности и 15 готовых запросов для жизни и работы." />
   <style>
     :root {
       --concrete: #1D1C1A;
@@ -310,18 +310,70 @@
 
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="#all" class="brand mono" onclick="setFilter('all')">
-        <span><span class="dot"></span>ИИШНИЦА</span>
-        <span class="brand-sub">· ТИХИЙ КАБИНЕТ · 10 ВЫПУСКОВ</span>
+      <a href="#start" class="brand mono" onclick="setFilter('all')">
+        <span><span class="dot"></span>DENISIO</span>
+        <span class="brand-sub">· ИИ С НУЛЯ · ПАМЯТКА НОВИЧКА</span>
       </a>
       <div class="top-actions">
-        <button class="btn btn-sm" onclick="openAddModal()">+ Свой промпт</button>
-        <a href="#club-section" class="btn btn-red btn-sm">Клуб</a>
+        <a href="#start" class="btn btn-sm">Памятка 15 мин</a>
+        <a href="https://t.me/dnevnikiilentyaia" target="_blank" rel="noopener" class="btn btn-red btn-sm">Telegram-канал ↗</a>
       </div>
     </div>
   </header>
 
   <main class="container">
+    <!-- NEW #start GUIDE: ПЕРВЫЕ 15 МИНУТ С НЕЙРОСЕТЬЮ -->
+    <section id="start" class="section-paper" style="margin-top:24px; margin-bottom:28px;">
+      <div class="mono" style="font-size:11px; font-weight:700; color:var(--red); letter-spacing:1.2px; margin-bottom:8px;">ПАМЯТКА НОВИЧКА · @DENISIO_AI · БЕСПЛАТНО</div>
+      <h1 class="display" style="margin-bottom:12px;">ПЕРВЫЕ 15 МИНУТ<br><span class="accent">С НЕЙРОСЕТЬЮ</span></h1>
+      <p style="font-size:15px; line-height:1.55; max-width:760px; margin-bottom:24px; color:#2E2D2A;">
+        Короткая шпаргалка с самого нуля: как задать первый вопрос, чтобы получить сильный ответ, а не воду. Без сложных терминов и программирования — просто копируй любой запрос в 1 клик и подставляй своё в скобки.
+      </p>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px; margin-bottom:24px;">
+        <div style="background:#181715; color:#ECE9E2; border-radius:14px; padding:18px 20px;">
+          <div class="mono" style="font-size:11px; color:#FF6B57; margin-bottom:8px;">1 · ФОРМУЛА СИЛЬНОГО ЗАПРОСА (4 ЧАСТИ)</div>
+          <ol style="padding-left:18px; font-size:14px; line-height:1.55; margin:0;">
+            <li><strong>Кто ты (роль):</strong> «Ты внимательный редактор / помощник по бюджету»</li>
+            <li><strong>Что сделать:</strong> «Составь список покупок / перепиши письмо твёрдо»</li>
+            <li><strong>Для кого и рамки:</strong> «Семья 3 человека, до 4 000 ₽, без рыбы»</li>
+            <li><strong>В каком виде ответ:</strong> «Таблицей по отделам / до 6 строк, без воды»</li>
+          </ol>
+          <p style="font-size:13px; color:#C8C2B8; margin-top:12px; margin-bottom:0;">
+            <strong>Ключ против воды:</strong> добавь в конец фразу <em>«Не отвечай сразу. Сначала задай мне 3 жёстких вопроса»</em>.
+          </p>
+        </div>
+        <div style="background:#F7F3EC; border:1px solid #D9D1C3; color:#181715; border-radius:14px; padding:18px 20px;">
+          <div class="mono" style="font-size:11px; color:var(--red); margin-bottom:8px;">2 · БЕЗОПАСНОСТЬ (ЧТО НЕЛЬЗЯ В ЧАТ)</div>
+          <ul style="padding-left:18px; font-size:14px; line-height:1.55; margin:0;">
+            <li>Фото паспорта, СНИЛС, водительских прав.</li>
+            <li>Номера банковских карт, пароли, коды из СМС.</li>
+            <li>Чужие договоры с реальными ФИО, адресами и телефонами (сначала закрой личные данные).</li>
+            <li>Важные цифры, законы и медицину всегда перепроверяй у специалиста.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mono" style="font-size:11px; font-weight:700; color:#181715; letter-spacing:1px; margin-bottom:12px;">3 · 15 ГОТОВЫХ ЗАПРОСОВ (НАЖМИ НА КАРТОЧКУ, ЧТОБЫ СКОПИРОВАТЬ)</div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:10px;">
+        <button class="btn" style="text-align:left; padding:12px 14px; height:auto; white-space:normal; line-height:1.4;" onclick="copyText('Составь простое меню на 3 дня для семьи из [число] человек в пределах [сумма]. Разбей список продуктов по отделам магазина, без редких ингредиентов.'); showToast('Запрос №1 скопирован!')"><strong>01. Меню и покупки:</strong> меню на 3 дня + список по отделам магазина</button>
+        <button class="btn" style="text-align:left; padding:12px 14px; height:auto; white-space:normal; line-height:1.4;" onclick="copyText('Сравни эти две модели [название 1] и [название 2] для обычного пользователя. Где я переплачу за ненужные функции? Ответь короткой таблицей.'); showToast('Запрос №2 скопирован!')"><strong>02. Сравнение покупки:</strong> где переплата за лишние функции</button>
+        <button class="btn" style="text-align:left; padding:12px 14px; height:auto; white-space:normal; line-height:1.4;" onclick="copyText('Вот список моих трат за месяц (без личных данных). Разбей по категориям, покажи 3 самых больших утечки денег и предложи, что легко сократить без жёстких ограничений.'); showToast('Запрос №3 скопирован!')"><strong>03. Разбор трат:</strong> 3 главные утечки бюджета за месяц</button>
+        <button class="btn" style="text-align:left; padding:12px 14px; height:auto; white-space:normal; line-height:1.4;" onclick="copyText('Составь спокойный маршрут на [число] дней в [город] для [кто едет], бюджет [сумма]. Учти время на дорогу и отдых, без беготни с утра до ночи.'); showToast('Запрос №4 скопирован!')"><strong>04. План поездки:</strong> маршрут без беготни под твой бюджет</button>
+        <button class="btn" style="text-align:left; padding:12px 14px; height:auto; white-space:normal; line-height:1.4;" onclick="copyText('Придумай 7 небанальных идей подарка для [кому, возраст, интересы] в бюджете до [сумма]. Без кружек, носков и банальных сертификатов.'); showToast('Запрос №5 скопирован!')"><strong>05. Идея подарка:</strong> 7 небанальных вариантов без штампов</button>
+        <button class="btn" style="text-align:left; padding:12px 14px; height:auto; white-space:normal; line-height:1.4;" onclick="copyText('Помоги вежливо, но твёрдо отказать в этой просьбе: [суть]. Без оправданий и чувства вины, в 3–4 спокойных предложения.'); showToast('Запрос №6 скопирован!')"><strong>06. Вежливый отказ:</strong> твёрдо и без чувства вины</button>
+        <button class="btn" style="text-align:left; padding:12px 14px; height:auto; white-space:normal; line-height:1.4;" onclick="copyText('Напиши спокойное, аргументированное письмо по ситуации: [суть]. По фактам, без эмоций, чтобы мне ответили по делу.'); showToast('Запрос №7 скопирован!')"><strong>07. Сложное письмо:</strong> претензия по фактам без эмоций</button>
+        <button class="btn" style="text-align:left; padding:12px 14px; height:auto; white-space:normal; line-height:1.4;" onclick="copyText('Перепиши этот текст живым человеческим языком. Убери канцеляризмы, длинные предложения и пафос. Смысл сохрани.'); showToast('Запрос №8 скопирован!')"><strong>08. Убрать «воду»:</strong> живой язык без официоза</button>
+        <button class="btn" style="text-align:left; padding:12px 14px; height:auto; white-space:normal; line-height:1.4;" onclick="copyText('Напиши короткое, тёплое, небанальное поздравление для [кому], упомяни [1–2 личные детали]. Без стихов и штампов счастья-здоровья.'); showToast('Запрос №9 скопирован!')"><strong>09. Поздравление:</strong> тёплое и без стихов-шаблонов</button>
+        <button class="btn" style="text-align:left; padding:12px 14px; height:auto; white-space:normal; line-height:1.4;" onclick="copyText('Мне предстоит разговор о [тема]. Накидай 3 сильных аргумента и 3 возможных возражения собеседника с моими спокойными ответами.'); showToast('Запрос №10 скопирован!')"><strong>10. Важный разговор:</strong> 3 аргумента + ответы на возражения</button>
+        <button class="btn" style="text-align:left; padding:12px 14px; height:auto; white-space:normal; line-height:1.4;" onclick="copyText('Объясни [тема или термин] простыми словами, как другу за чашкой кофе. Приведи один понятный пример из жизни.'); showToast('Запрос №11 скопирован!')"><strong>11. Объясни просто:</strong> сложная тема за 1 минуту</button>
+        <button class="btn" style="text-align:left; padding:12px 14px; height:auto; white-space:normal; line-height:1.4;" onclick="copyText('Прочитай этот текст и выпиши 5 главных мыслей, 3 конкретных действия для меня и 1 скрытый риск. Коротко, списком.'); showToast('Запрос №12 скопирован!')"><strong>12. Выжимка текста:</strong> 5 мыслей, 3 шага и 1 риск</button>
+        <button class="btn" style="text-align:left; padding:12px 14px; height:auto; white-space:normal; line-height:1.4;" onclick="copyText('Найди в этом тексте пункты о штрафах, сроках, продлении и расторжении. Приведи точные цитаты. Если таких пунктов нет, так и напиши.'); showToast('Запрос №13 скопирован!')"><strong>13. Проверка договора:</strong> штрафы, сроки и скрытые пункты</button>
+        <button class="btn" style="text-align:left; padding:12px 14px; height:auto; white-space:normal; line-height:1.4;" onclick="copyText('Будь моим терпеливым репетитором по английскому (уровень [твой уровень]). Поговори со мной на тему [тема], задавай по 1 вопросу и мягко поправляй ошибки.'); showToast('Запрос №14 скопирован!')"><strong>14. Репетитор языка:</strong> живая практика по 1 вопросу</button>
+        <button class="btn" style="text-align:left; padding:12px 14px; height:auto; white-space:normal; line-height:1.4;" onclick="copyText('Не хвали мою идею. Разбери её как строгий практик: назови 3 слабых места, где я могу потерять время или деньги, и как это усилить.'); showToast('Запрос №15 скопирован!')"><strong>15. Анти-подхалим:</strong> честная проверка твоей идеи</button>
+      </div>
+    </section>
+
     <section class="hero">
       <div class="hero-meta mono">
         <span><span class="dot"></span>№ 001–011 · ЖУРНАЛ ПРАКТИКА · ИИ БЕЗ ЗАНУДСТВА</span>
@@ -430,18 +482,18 @@
       </div>
     </section>
 
-    <!-- CLUB CTA -->
+    <!-- NEXT STEP: TELEGRAM CHANNEL & MINI-COURSE -->
     <section id="club-section" class="club-box">
       <div>
-        <div class="mono kicker" style="margin-bottom:8px;">ЗАКРЫТЫЙ TELEGRAM-КЛУБ · 2026</div>
-        <h2 class="display">ЭТО 1 ЯЙЦО.<br><span style="color:var(--red-bright);">ВСЯ ИИШНИЦА В КЛУБЕ.</span></h2>
+        <div class="mono kicker" style="margin-bottom:8px;">БЕСПЛАТНЫЙ КАНАЛ + БАЗОВЫЙ МИНИ-КУРС · 2026</div>
+        <h2 class="display">ПОШАГОВЫЕ РАЗБОРЫ<br><span style="color:var(--red-bright);">В «ДНЕВНИКЕ ИИ-ЛЕНТЯЯ»</span></h2>
         <p>
-          1 рабочая связка в неделю без воды и курсов на 80 уроков: полная версия «Начальника штаба», разбор кино-света, адаптированные западные связки и чат практиков.
+          Все честные сравнения нейросетей, шпаргалки для новичков с нуля и анонс практического мини-курса из 7 коротких уроков лежат по порядку в нашем Telegram-канале.
         </p>
       </div>
       <div style="display:flex; flex-direction:column; gap:10px;">
-        <button class="btn btn-red" style="padding:12px 18px;" onclick="copyText('КЛУБ'); showToast('Слово КЛУБ скопировано — отправь его в Директ!')">ЗАЙТИ В КЛУБ «ИИШНИЦА»</button>
-        <span class="mono" style="font-size:10px; color:var(--muted-light); text-align:center;">КОДОВОЕ СЛОВО В ДИРЕКТ: КЛУБ</span>
+        <a href="https://t.me/dnevnikiilentyaia" target="_blank" rel="noopener" class="btn btn-red" style="padding:12px 18px; text-align:center;">ОТКРЫТЬ TELEGRAM-КАНАЛ ↗</a>
+        <span class="mono" style="font-size:10px; color:var(--muted-light); text-align:center;">@DNEVNIKIILENTYAIA · БЕСПЛАТНО</span>
       </div>
     </section>
 
