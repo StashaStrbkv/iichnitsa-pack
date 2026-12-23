@@ -182,6 +182,20 @@
     "isAiGenerated": true
   },
   {
+    "id": "KOTLETY",
+    "title": "ГАЙД · Где котлеты",
+    "date": "2026-12-26",
+    "timeMsk": "10:00",
+    "status": "scheduled",
+    "publishType": "reel",
+    "videoUrl": "https://raw.githubusercontent.com/StashaStrbkv/iichnitsa-pack/main/media/reels_kotlety/KOTLETY_v6.mp4",
+    "coverUrl": "https://raw.githubusercontent.com/StashaStrbkv/iichnitsa-pack/main/media/reels_kotlety/cover.jpg",
+    "caption": "Попросил «красиво», получил поздравление для любой мамы на планете. Помогла одна деталь.\n\nНапиши так: «Напиши поздравление маме на [возраст] лет. Тепло, без стихов, 3 строки. Она всегда [что делает только она]».\n\nА какая деталь у твоей?\n\n#мама #поздравление #нейросети #подарокмаме",
+    "idempotencyKey": "denisio_kotlety_v6_20261226",
+    "trialMode": "off",
+    "isAiGenerated": true
+  },
+  {
     "id": "COMICS_EP05",
     "title": "Денис и его ИИ · Серия 05 (К2 · КОМИКСЫ)",
     "date": "2026-12-26",
