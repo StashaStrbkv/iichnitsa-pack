@@ -236,5 +236,19 @@
     "idempotencyKey": "denisio_comics_ep06_20261222_v1",
     "trialMode": "off",
     "isAiGenerated": true
+  },
+  {
+    "id": "ZAVIST",
+    "title": "КИНО · Тень: Зависть",
+    "date": "2026-12-28",
+    "timeMsk": "10:00",
+    "status": "scheduled",
+    "publishType": "reel",
+    "videoUrl": "https://raw.githubusercontent.com/StashaStrbkv/iichnitsa-pack/main/media/reels_zavist/ZAVIST_v5.mp4",
+    "coverUrl": "https://raw.githubusercontent.com/StashaStrbkv/iichnitsa-pack/main/media/reels_zavist/cover.jpg",
+    "caption": "Подруга купила дом. Вы пишете «поздравляе-ем!». А внутри кто-то уже вяжет ей протекающую крышу.\n\nУ этой пары тайные мысли вылезли наружу. И первым почему-то потекло у них самих.\n\nОтправьте тому, с кем вместе «радуетесь» чужим покупкам. И признавайтесь без имён: чему вы ставили ❤️ сквозь зубы?\n\n#зависть #мультфильм #отношения #юмор #нейросети",
+    "idempotencyKey": "denisio_zavist_v5_20261228",
+    "trialMode": "off",
+    "isAiGenerated": true
   }
 ]
