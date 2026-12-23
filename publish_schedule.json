@@ -210,6 +210,20 @@
     "isAiGenerated": true
   },
   {
+    "id": "EP19",
+    "title": "ЭП. 19 · Таможня примет: Самопроклятие (9.7/10)",
+    "date": "2026-12-27",
+    "timeMsk": "10:00",
+    "status": "scheduled",
+    "publishType": "reel",
+    "videoUrl": "https://stashastrbkv.github.io/iichnitsa-pack/media/reels_ep19_black_cat_customs/EP19_SELF_CURSE_V4_CLEAN_RELEASE_9x16.mp4",
+    "coverUrl": "https://stashastrbkv.github.io/iichnitsa-pack/media/reels_ep19_black_cat_customs/EP19_cover.jpg",
+    "caption": "Когда чёрный кот спокойно переходит дорогу, а ты уже ждёшь катастрофу.\n\nНо таможня примет останавливает совсем не кота: у Барсика сглаз ноль процентов, а вот понедельник, ипотека и три пропущенных от шефа выглядят куда опаснее.\n\nОтправляй тому, кто до сих пор винит во всём чёрных котов.\n\n#иивидео #нейросети #юмор #черныйкот #кино",
+    "idempotencyKey": "denisio_ep19_black_cat_customs_v4_clean_20261221",
+    "trialMode": "off",
+    "isAiGenerated": true
+  },
+  {
     "id": "COMICS_EP06",
     "title": "Денис и его ИИ · Серия 06 (К2 · КОМИКСЫ)",
     "date": "2026-12-27",
