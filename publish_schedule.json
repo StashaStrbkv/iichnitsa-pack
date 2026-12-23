@@ -154,6 +154,20 @@
     "isAiGenerated": true
   },
   {
+    "id": "MAYONEZ",
+    "title": "КИНО · Отдел запасов (майонез)",
+    "date": "2026-12-25",
+    "timeMsk": "14:00",
+    "status": "scheduled",
+    "publishType": "reel",
+    "videoUrl": "https://raw.githubusercontent.com/StashaStrbkv/iichnitsa-pack/main/media/reels_mayonez/MAYONEZ_v15.mp4",
+    "coverUrl": "https://raw.githubusercontent.com/StashaStrbkv/iichnitsa-pack/main/media/reels_mayonez/cover.jpg",
+    "caption": "Нейросеть насчитала одну банку майонеза. Мама посмотрела поверх очков.\n\nСчитает нейросеть нормально. Ей просто не сказали, что тётя Люда «на пять минут» приедет всемером, останется ночевать и увезёт оливье с собой.\n\nНапиши ей сразу всё как есть:\n\n«Оливье на 13 человек, с ночёвкой, добавкой и с собой. Сколько майонеза?»\n\nСохрани до 31-го. И признавайся: сколько банок берут у вас?\n\n#оливье #новыйгод #нейросети #мама",
+    "idempotencyKey": "denisio_mayonez_v15_20261225",
+    "trialMode": "off",
+    "isAiGenerated": true
+  },
+  {
     "id": "COMICS_EP04",
     "title": "Денис и его ИИ · Серия 04 (К2 · КОМИКСЫ)",
     "date": "2026-12-25",
