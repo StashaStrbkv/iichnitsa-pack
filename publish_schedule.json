@@ -126,10 +126,24 @@
     "isAiGenerated": true
   },
   {
+    "id": "RAZBOR_SKILL",
+    "title": "РАЗБОР · Claude Opus 5.6 пишет вирусные хуки (СКИЛЛ)",
+    "date": "2026-12-25",
+    "timeMsk": "08:00",
+    "status": "scheduled",
+    "publishType": "reel",
+    "videoUrl": "https://raw.githubusercontent.com/StashaStrbkv/iichnitsa-pack/main/media/reels_razbor_skill/RAZBOR_SKILL_viral_hooks_1080p.mp4",
+    "coverUrl": "https://raw.githubusercontent.com/StashaStrbkv/iichnitsa-pack/main/media/reels_razbor_skill/cover.jpg",
+    "caption": "Просишь у нейросети 30 хуков, а снимать всё равно нечего?\n\nРазработчик на GitHub разобрал больше 200 000 вирусных Reels, Shorts и TikTok (включая формулы Хормози и MrBeast) и упаковал всё в один бесплатный скилл для Claude.\n\nЧто он делает по одной теме:\n• выдаёт до 10 сильных вариантов старта\n• расписывает, что показать в кадре и какой заголовок вынести на экран\n• разбирает таблицу твоих старых роликов с просмотрами и показывает, что повторять, а что исправить\n• собирает контент-план на неделю и помнит выводы между чатами\n\nПодойдёт даже бесплатный Claude. Сделал русскую версию с пошаговой установкой и готовыми запросами.\n\nПиши СКИЛЛ в комментариях, сразу пришлю ссылку в Директ.\n\n#нейросети #claude #рилс #контент #хуки",
+    "idempotencyKey": "denisio-razbor-skill-2026-12-25-0800",
+    "trialMode": "off",
+    "isAiGenerated": false
+  },
+  {
     "id": "EP16",
     "title": "ЭП. 16 · Щитовая чакр (Charon)",
     "date": "2026-12-25",
-    "timeMsk": "10:00",
+    "timeMsk": "11:00",
     "status": "scheduled",
     "publishType": "reel",
     "videoUrl": "https://stashastrbkv.github.io/iichnitsa-pack/media/reels_ep16_chakra_panel/EP16_CHAKRA_PANEL_V5_BRANDSUBS_RELEASE_9x16.mp4",
