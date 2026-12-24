@@ -140,10 +140,24 @@
     "isAiGenerated": true
   },
   {
-    "id": "MAYONEZ",
-    "title": "КИНО · Отдел запасов (майонез)",
+    "id": "SUBCONSCIOUS_EP02",
+    "title": "КИНО · Подсознание на перекуре (Серия 2/7 · Будильник на 07:00)",
     "date": "2026-12-25",
     "timeMsk": "14:30",
+    "status": "scheduled",
+    "publishType": "reel",
+    "videoUrl": "https://raw.githubusercontent.com/StashaStrbkv/iichnitsa-pack/main/media/reels_subconscious_ep02/EP02_SUBCONSCIOUS_FINAL_9x16.mp4",
+    "coverUrl": "https://raw.githubusercontent.com/StashaStrbkv/iichnitsa-pack/main/media/reels_subconscious_ep02/cover.jpg",
+    "caption": "Ставишь будильник на 07:00, чтобы начать новую жизнь. А просыпаешься в 11:42 в одном кроссовке.\n\nЗнакомо, когда не спишь всю ночь, чтобы точно не проспать, а потом вырубаешься за минуту до звонка? Перешли тому, у кого завтра снова пробежка в семь утра.\n\nСерия 2/7. Продолжение завтра, подписывайся на @denisio_ai.\n\n#подсознаниенаперекуре #жиза #будильник #нейросети",
+    "idempotencyKey": "denisio-subconscious-ep02-v3-2026-12-25",
+    "trialMode": "off",
+    "isAiGenerated": true
+  },
+  {
+    "id": "MAYONEZ",
+    "title": "КИНО · Отдел запасов (майонез)",
+    "date": "2026-12-28",
+    "timeMsk": "19:00",
     "status": "scheduled",
     "publishType": "reel",
     "videoUrl": "https://raw.githubusercontent.com/StashaStrbkv/iichnitsa-pack/main/media/reels_mayonez/MAYONEZ_v15.mp4",
