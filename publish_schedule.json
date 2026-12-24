@@ -196,10 +196,24 @@
     "isAiGenerated": true
   },
   {
-    "id": "EP08",
-    "title": "ЭП. 08 · Ещё один вдох (V6.2)",
+    "id": "SUBCONSCIOUS_EP03",
+    "title": "КИНО · Подсознание на перекуре (Серия 3/7 · Диета с утра)",
     "date": "2026-12-26",
     "timeMsk": "14:30",
+    "status": "scheduled",
+    "publishType": "reel",
+    "videoUrl": "https://raw.githubusercontent.com/StashaStrbkv/iichnitsa-pack/main/media/reels_subconscious_ep03/EP03_SUBCONSCIOUS_FINAL_9x16.mp4",
+    "coverUrl": "https://raw.githubusercontent.com/StashaStrbkv/iichnitsa-pack/main/media/reels_subconscious_ep03/cover.jpg",
+    "caption": "Утром: «едим осознанно, одна горошина». Через 20 минут: пустая коробка из-под пиццы и сыр на очках.\n\nГорошина, ты уволена. Перешли тому, у кого диета обычно заканчивается примерно к обеду.\n\nСерия 3/7. Продолжение завтра в 14:30, подписывайся на @denisio_ai.\n\n#подсознаниенаперекуре #диета #жиза #нейросети",
+    "idempotencyKey": "denisio-subconscious-ep03-v3-2026-12-26",
+    "trialMode": "off",
+    "isAiGenerated": true
+  },
+  {
+    "id": "EP08",
+    "title": "ЭП. 08 · Ещё один вдох (V6.2)",
+    "date": "2026-12-29",
+    "timeMsk": "19:00",
     "status": "scheduled",
     "publishType": "reel",
     "videoUrl": "https://raw.githubusercontent.com/StashaStrbkv/iichnitsa-pack/main/media/reels_ep08_breath/EP08_ONE_MORE_BREATH_V6_2_RELEASE_9x16.mp4",
