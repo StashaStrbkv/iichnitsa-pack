@@ -336,6 +336,20 @@
     "isAiGenerated": true
   },
   {
+    "id": "SUBCONSCIOUS_EP07",
+    "title": "КИНО · Подсознание на перекуре (Финал 7/7 · Итоги года)",
+    "date": "2026-12-30",
+    "timeMsk": "14:30",
+    "status": "scheduled",
+    "publishType": "reel",
+    "videoUrl": "https://raw.githubusercontent.com/StashaStrbkv/iichnitsa-pack/main/media/reels_subconscious_ep07/EP07_SUBCONSCIOUS_FINAL_9x16.mp4",
+    "coverUrl": "https://raw.githubusercontent.com/StashaStrbkv/iichnitsa-pack/main/media/reels_subconscious_ep07/cover.jpg",
+    "caption": "Развернули список целей на год: ни пресса, ни английского, ни зубной пасты. Зато все трое дожили.\n\nА будильник на 1 января в 07:00 пусть пока настоится. Перешли тому, кто тоже выжил в этом году и заслужил тёплый чай.\n\nФинал 1-го сезона (7/7). Снимать 2-й сезон в январе? Пиши в комментариях и подписывайся на @denisio_ai.\n\n#подсознаниенаперекуре #итогигода #новыйгод #жиза #нейросети",
+    "idempotencyKey": "denisio-subconscious-ep07-v3-2026-12-30",
+    "trialMode": "off",
+    "isAiGenerated": true
+  },
+  {
     "id": "BYT_EP03",
     "title": "БЫТ 2.0 · Стиралка мигает E18",
     "date": "2027-01-01",
