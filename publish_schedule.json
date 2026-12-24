@@ -322,6 +322,20 @@
     "isAiGenerated": true
   },
   {
+    "id": "SUBCONSCIOUS_EP05",
+    "title": "КИНО · Подсознание на перекуре (Серия 5/7 · Зубная паста)",
+    "date": "2026-12-28",
+    "timeMsk": "14:30",
+    "status": "scheduled",
+    "publishType": "reel",
+    "videoUrl": "https://raw.githubusercontent.com/StashaStrbkv/iichnitsa-pack/main/media/reels_subconscious_ep05/EP05_SUBCONSCIOUS_FINAL_9x16.mp4",
+    "coverUrl": "https://raw.githubusercontent.com/StashaStrbkv/iichnitsa-pack/main/media/reels_subconscious_ep05/cover.jpg",
+    "caption": "Заходишь на минутку строго за зубной пастой. Через час дома гора коробок, надувной фламинго и шапка динозавра. А пасту не взяли, она была без скидки.\n\nПерешли тому, кто тоже «только посмотреть».\n\nСерия 5/7. Продолжение завтра в 14:30, подписывайся на @denisio_ai.\n\n#подсознаниенаперекуре #жиза #покупки #нейросети",
+    "idempotencyKey": "denisio-subconscious-ep05-v3-2026-12-28",
+    "trialMode": "off",
+    "isAiGenerated": true
+  },
+  {
     "id": "BYT_EP01",
     "title": "БЫТ 2.0 · Общий счёт «Коля ел только салат»",
     "date": "2026-12-29",
@@ -332,6 +346,20 @@
     "coverUrl": "https://raw.githubusercontent.com/StashaStrbkv/iichnitsa-pack/main/media/reels_byt_ep01/cover.jpg",
     "caption": "Принесли общий счёт на шестерых, и начинается ночная математика.\n\nПросто сфоткай чек в Алису, GigaChat или Qwen и продиктуй голосом: кто что брал отдельно, что делим на всех и какой процент чаевых. Через 10 секунд получишь готовый список переводов.\n\nПерешли тому самому другу с калькулятором. На корпоративах и в праздники реально выручит.\n\n#быт20 #нейросети #лайфхак #новыйгод",
     "idempotencyKey": "denisio_byt_ep01_20261229",
+    "trialMode": "off",
+    "isAiGenerated": true
+  },
+  {
+    "id": "SUBCONSCIOUS_EP06",
+    "title": "КИНО · Подсознание на перекуре (Серия 6/7 · Своё дело)",
+    "date": "2026-12-29",
+    "timeMsk": "14:30",
+    "status": "scheduled",
+    "publishType": "reel",
+    "videoUrl": "https://raw.githubusercontent.com/StashaStrbkv/iichnitsa-pack/main/media/reels_subconscious_ep06/EP06_SUBCONSCIOUS_FINAL_9x16.mp4",
+    "coverUrl": "https://raw.githubusercontent.com/StashaStrbkv/iichnitsa-pack/main/media/reels_subconscious_ep06/cover.jpg",
+    "caption": "Открываем своё дело: сначала визитки, потом кружки «Директор», потом отдохнуть. А как только звонит первый реальный клиент, все дружно ныряют под стол.\n\nУзнали себя или знакомого предпринимателя? Перешли ему и жди завтра новогодний финал сезона в 14:30.\n\nСерия 6/7. Подписывайся на @denisio_ai.\n\n#подсознаниенаперекуре #своедело #бизнес #жиза #нейросети",
+    "idempotencyKey": "denisio-subconscious-ep06-v3-2026-12-29",
     "trialMode": "off",
     "isAiGenerated": true
   },
