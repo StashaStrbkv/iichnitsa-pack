@@ -252,10 +252,24 @@
     "isAiGenerated": true
   },
   {
-    "id": "EP17",
-    "title": "ЭП. 17 · Бухгалтерия Зазеркалья (Charon)",
+    "id": "SUBCONSCIOUS_EP04",
+    "title": "КИНО · Подсознание на перекуре (Серия 4/7 · Нам надо поговорить)",
     "date": "2026-12-27",
     "timeMsk": "14:30",
+    "status": "scheduled",
+    "publishType": "reel",
+    "videoUrl": "https://raw.githubusercontent.com/StashaStrbkv/iichnitsa-pack/main/media/reels_subconscious_ep04/EP04_SUBCONSCIOUS_FINAL_9x16.mp4",
+    "coverUrl": "https://raw.githubusercontent.com/StashaStrbkv/iichnitsa-pack/main/media/reels_subconscious_ep04/cover.jpg",
+    "caption": "Сообщение «Нам надо поговорить» запускает режим тревоги быстрее любой сирены. Особенно когда появляются три точки.\n\nА вы тоже сразу думаете о худшем или спокойно открываете чат? Перешли тому, кто бы уже надел каску.\n\nСерия 4/7. Продолжение завтра в 14:30, подписывайся на @denisio_ai.\n\n#подсознаниенаперекуре #жиза #намнадопоговорить #нейросети",
+    "idempotencyKey": "denisio-subconscious-ep04-v5-2026-12-27",
+    "trialMode": "off",
+    "isAiGenerated": true
+  },
+  {
+    "id": "EP17",
+    "title": "ЭП. 17 · Бухгалтерия Зазеркалья (Charon)",
+    "date": "2026-12-30",
+    "timeMsk": "19:00",
     "status": "scheduled",
     "publishType": "reel",
     "videoUrl": "https://stashastrbkv.github.io/iichnitsa-pack/media/reels_ep17_mirror_accounting/EP17_MIRROR_ACCOUNTING_V2_RELEASE_9x16.mp4",
