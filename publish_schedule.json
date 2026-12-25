@@ -196,10 +196,24 @@
     "isAiGenerated": true
   },
   {
+    "id": "RAZBOR_ASTRA",
+    "title": "РАЗБОР · Лазейка GPT-6.3 Astra через Dot (АСТРА)",
+    "date": "2026-12-26",
+    "timeMsk": "08:00",
+    "status": "scheduled",
+    "publishType": "reel",
+    "videoUrl": "https://raw.githubusercontent.com/StashaStrbkv/iichnitsa-pack/main/media/reels_razbor_astra/ASTRA_DOT_LIMITS_V3_APPLE_GLASS_1080p.mp4",
+    "coverUrl": "https://raw.githubusercontent.com/StashaStrbkv/iichnitsa-pack/main/media/reels_razbor_astra/cover.jpg",
+    "caption": "Пиши слово АСТРА в комментариях, и я сразу пришлю в Директ готовые промпты для Dot и пошаговую схему.\n\nНашёл рабочую лазейку, с которой лимиты нового ChatGPT 6.3 Astra на тарифе Plus больше не сгорают за первый час.\n\nПроверил на тяжёлой задаче: отдал ему собрать 4 минутных ролика с нуля (сценарий, анимация и озвучка). Основной счётчик лимитов вообще не сдвинулся. Буквально 0% списания.\n\nКак повторить:\n• Слева вверху в ChatGPT открой не «Новый чат», а встроенного помощника Dot\n• Вызови субагента GPT-6.3 Astra прямо внутри этого окна (без отдельных чатов Work и Codex)\n• Используй отдельный потолок Dot, пока основные лимиты Plus остаются на месте\n\nОтправь это видео другу, который вечно упирается в лимит, пока лазейку не прикрыли.\n\nПиши АСТРА в комментариях, ссылка на промпты и схему придёт сразу в Директ.\n\n#chatgpt #gpt63astra #нейросети #ииагенты #denisio",
+    "idempotencyKey": "denisio-razbor-astra-2026-12-26-0800",
+    "trialMode": "off",
+    "isAiGenerated": false
+  },
+  {
     "id": "KOTLETY",
     "title": "ГАЙД · Где котлеты",
     "date": "2026-12-26",
-    "timeMsk": "10:00",
+    "timeMsk": "11:00",
     "status": "scheduled",
     "publishType": "reel",
     "videoUrl": "https://raw.githubusercontent.com/StashaStrbkv/iichnitsa-pack/main/media/reels_kotlety/KOTLETY_v6.mp4",
