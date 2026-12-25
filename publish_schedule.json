@@ -266,10 +266,24 @@
     "isAiGenerated": true
   },
   {
+    "id": "NEW_YEAR_ZAZERKALIE_6C",
+    "title": "КИНО · 2027 · Зазеркалье (Снежок в камеру)",
+    "date": "2026-12-27",
+    "timeMsk": "08:00",
+    "status": "scheduled",
+    "publishType": "reel",
+    "videoUrl": "https://raw.githubusercontent.com/StashaStrbkv/iichnitsa-pack/main/media/reels_new_year_zazerkalie_6c/NEW_YEAR_ZAZERKALIE_6C_1080p.mp4",
+    "coverUrl": "https://raw.githubusercontent.com/StashaStrbkv/iichnitsa-pack/main/media/reels_new_year_zazerkalie_6c/cover.jpg",
+    "caption": "В конце декабря я честно стараюсь выглядеть как серьёзный человек.\nНо отражение в витрине, гномы и один точный снежок быстро ставят всё на свои места.\n\nЭтот короткий новогодний ролик полностью собран в нейросетях: от живого отражения с бенгальским огнём до финального снежка в объектив.\n\nОтправь тому, кто в последние дни года тоже делает вид, что держит всё под контролем.\nС наступающим 2027! Подписывайся на @denisio_ai, в новом году покажу ещё больше живых ИИ-сцен и разборов.\n\n#нейросети #иивидео #новыйгод2027 #denisio_ai",
+    "idempotencyKey": "denisio-ny-zazerkalie-6c-2026-12-27-0800",
+    "trialMode": "off",
+    "isAiGenerated": true
+  },
+  {
     "id": "EP19",
     "title": "ЭП. 19 · Таможня примет: Самопроклятие (9.7/10)",
     "date": "2026-12-27",
-    "timeMsk": "10:00",
+    "timeMsk": "11:00",
     "status": "scheduled",
     "publishType": "reel",
     "videoUrl": "https://stashastrbkv.github.io/iichnitsa-pack/media/reels_ep19_black_cat_customs/EP19_SELF_CURSE_V4_CLEAN_RELEASE_9x16.mp4",
